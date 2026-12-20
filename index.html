@@ -10,12 +10,7 @@
 <meta property="og:description" content="Learn skills, discover opportunities, build your career and grow through technology — ek hi platform par, Hindi + English mein.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://affiliatedwithsaman-hue.github.io/nexora/og-image.jpg">
-<meta property="og:url" content="https://affiliatedwithsaman-hue.github.io/nexora/">
-<link rel="canonical" href="https://affiliatedwithsaman-hue.github.io/nexora/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="NEXORA — Empowering Every Potential.">
-<meta name="twitter:description" content="Learn skills, build your career aur creator bano — Hindi + English, ek hi platform par.">
-<meta name="twitter:image" content="https://affiliatedwithsaman-hue.github.io/nexora/og-image.jpg">
 <link rel="icon" href="data:,">
 <title>NEXORA — Empowering Every Potential.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -201,6 +196,53 @@ footer a:hover,footer button.flink:hover{color:#fff}
 @media(min-width:640px){.vid-grid-sm{grid-template-columns:repeat(2,1fr)}}
 .vid-single{max-width:560px;margin-top:20px}
 .tag.yt{background:rgba(255,0,51,.14);color:#fda4af;border-color:rgba(255,0,51,.45)}
+
+/* ===== LOGIN / SIGNUP / DASHBOARD ===== */
+.auth-wrap{max-width:580px;margin:0 auto}
+.auth-card{background:linear-gradient(165deg,rgba(37,99,235,.16),rgba(139,92,246,.13) 55%,rgba(255,255,255,.04));border:1px solid var(--line);border-radius:26px;padding:26px 22px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.42)}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:6px;margin:18px 0 16px}
+.auth-tabs button{background:none;border:0;color:var(--mut);border-radius:12px;padding:13px 8px;font-weight:800;font-size:1rem;min-height:52px}
+.auth-tabs button.on{background:linear-gradient(92deg,#2563EB,#8B5CF6);color:#fff}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 20px}
+.method-btn{background:rgba(255,255,255,.05);border:1.5px solid var(--line);color:var(--mut);border-radius:17px;padding:15px 6px 13px;font-weight:700;font-size:.9rem;line-height:1.35;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.method-btn .mi{font-size:1.65rem;line-height:1}
+.method-btn small{font-size:.72rem;font-weight:600;color:var(--dim)}
+.method-btn.on{color:#fff;border-color:var(--cyan);background:rgba(34,211,238,.12);box-shadow:0 0 0 1px rgba(34,211,238,.35),0 10px 26px rgba(0,0,0,.3)}
+.method-btn.on small{color:#a5f3fc}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.role-btn{background:rgba(255,255,255,.05);border:1.5px solid var(--line);color:var(--mut);border-radius:17px;padding:16px 12px;text-align:left;min-height:96px}
+.role-btn .ri{font-size:1.7rem;display:block;margin-bottom:5px}
+.role-btn b{color:#fff;font-size:1.02rem;display:block}
+.role-btn span{font-size:.84rem;line-height:1.45;display:block;margin-top:2px}
+.role-btn.on{border-color:var(--cyan);background:rgba(34,211,238,.11);color:#dbeafe}
+.big-btn{width:100%;padding:16px 20px;font-size:1.06rem;border-radius:16px;min-height:58px}
+.big-btn[disabled]{opacity:.55;cursor:wait;transform:none}
+.auth-input{padding:16px;font-size:1.05rem;border-radius:15px;min-height:56px}
+.phone-row{display:flex;gap:9px}
+.phone-row .cc{flex:none;display:grid;place-items:center;background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:15px;padding:0 16px;font-weight:800;font-size:1.05rem;min-height:56px}
+.otp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:8px 0 4px}
+.otp-box{text-align:center;font-family:Sora;font-size:1.55rem;font-weight:800;padding:14px 2px;border-radius:15px;min-height:64px}
+.pass-wrap{position:relative}
+.pass-wrap input{padding-right:86px}
+.pass-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:11px;padding:8px 12px;font-weight:700;font-size:.85rem;min-height:40px}
+.auth-status{display:none;border-radius:16px;padding:15px 17px;line-height:1.65;font-size:.95rem;margin:16px 0}
+.auth-status.show{display:block}
+.auth-status.ok{background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.45);color:#a7f3d0}
+.auth-status.bad{background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.45);color:#fecdd3}
+.auth-status.info{background:rgba(34,211,238,.09);border:1px solid rgba(34,211,238,.4);color:#cffafe}
+.auth-status .btn{margin-top:11px}
+.auth-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.auth-links button{background:none;border:0;color:var(--cyan);font-weight:700;padding:9px 8px;font-size:.95rem}
+.setup-note{border:1px dashed rgba(251,191,36,.55);background:rgba(251,191,36,.07);color:#fde68a;border-radius:16px;padding:14px 16px;line-height:1.65;font-size:.92rem;margin:16px 0}
+.dash-head{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.avatar-big{width:72px;height:72px;flex:none;border-radius:22px;display:grid;place-items:center;font-family:Sora;font-size:1.9rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#2563EB,#8B5CF6);border:1px solid rgba(255,255,255,.3);box-shadow:0 14px 34px rgba(79,70,229,.45)}
+.kv{display:grid;gap:9px;margin-top:12px}
+.kv div{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-bottom:1px solid rgba(148,163,255,.14);padding-bottom:9px}
+.kv span{color:var(--dim);font-size:.9rem}.kv b{text-align:right;word-break:break-word}
+.myvid{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
+.myvid img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:11px;flex:none;background:#0f0f0f}
+@media(max-width:520px){.method-grid{gap:7px}.method-btn{font-size:.8rem;padding:13px 3px;min-height:86px}.otp-row{gap:6px}.otp-box{font-size:1.3rem;min-height:58px}.auth-card{padding:22px 16px}.myvid img{width:92px}}
+
 @media print{header,.bottomnav,footer,.no-print{display:none!important}body{background:#fff;padding:0}.page{display:none!important}#page-resume{display:block!important}.resume-paper{box-shadow:none}}
 </style>
 </head>
@@ -209,7 +251,7 @@ footer a:hover,footer button.flink:hover{color:#fff}
 <a class="logo" href="#home" onclick="go('home');return false" aria-label="NEXORA home"><svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="NEXORA logo"><defs><linearGradient id="nxg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="rgba(37,99,235,.14)" stroke="url(#nxg)" stroke-width="2"/><path d="M14 34V14l20 20V14" fill="none" stroke="url(#nxg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>NEXORA</b><span>Empowering Every Potential.</span></span></a>
 <nav class="main" id="topnav" aria-label="Main navigation"></nav>
 <button class="langbtn" id="langBtn" onclick="toggleLang()" aria-label="Language switch Hindi English">हिंदी</button>
-<button class="btn btn-p btn-sm login-btn" onclick="go('login')">Login / Signup</button>
+<button class="btn btn-p btn-sm login-btn" id="loginBtn" onclick="go('login')">Login / Signup</button>
 <button class="menubtn" onclick="openMenu()" aria-label="Menu kholo">☰</button>
 </div></header>
 
@@ -231,6 +273,7 @@ footer a:hover,footer button.flink:hover{color:#fff}
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js" integrity="sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT" crossorigin="anonymous"></script>
 <script>
 /* ============ LANGUAGE (Hindi / English switch) ============ */
 var LANG='hi';
@@ -440,7 +483,7 @@ PAGES.home=function(){return `
 <div class="row" style="margin-top:18px"><button class="btn btn-g" onclick="go('market')">Poora Market Dekho →</button><a class="btn btn-g" href="${STORE_URL}" target="_blank" rel="noopener">NEXORA Store Kholo ↗</a></div></section>
 
 <section class="blk"><div class="grid c2">
-<div class="card"><div class="icon">🛡️</div><h3>Safety Promise</h3><p>Apply karne ke liye NEXORA kabhi paisa nahi maangta. Jo listing verified nahi hai, uspar saaf "Unverified" label hota hai. Password, OTP ya bank detail kabhi kisi form mein mat do.</p></div>
+<div class="card"><div class="icon">🛡️</div><h3>Safety Promise</h3><p>Apply karne ke liye NEXORA kabhi paisa nahi maangta. Jo listing verified nahi hai, uspar saaf "Unverified" label hota hai. OTP sirf NEXORA login page par dalo — kisi ko batao mat, aur bank detail kabhi kisi form mein mat do.</p></div>
 <div class="card"><div class="icon">📱</div><h3>Phone Par App Jaisa</h3><p>Browser menu se <b style="color:#fff">"Add to Home Screen"</b> chuno — NEXORA tumhare phone par app ki tarah khulega. Mobile-first design, Android aur tablet dono par smooth.</p></div>
 </div></section>`};
 
@@ -476,18 +519,8 @@ return `<section class="blk"><span class="eyebrow">NEXORA Market</span><h2>Digit
 <div class="notice cy" style="margin-top:24px"><b>NEXORA Store:</b> Ebooks ka poora store yahan hai — <a href="${STORE_URL}" target="_blank" rel="noopener">store kholo ↗</a>. Payment ke baad ebook tumhare email par bheja jata hai. Koi dikkat ho to WhatsApp par message karo.</div>
 </section>`};
 
-PAGES.signup=function(){return `<section class="blk"><div style="max-width:480px;margin:0 auto">
-<span class="eyebrow">Signup</span><h2>NEXORA se <span class="grad">judo</span></h2>
-<div class="notice cy"><b>Shuruaat WhatsApp se hoti hai:</b> Naam aur contact bharo, button dabao — WhatsApp par NEXORA team tumhe account aur seekhne ki shuruaat mein guide karegi. <b>Password yahan kabhi mat likho</b> — NEXORA form ya chat mein password nahi maangta.</div>
-<div class="panel"><form onsubmit="return submitAccount(event,'signup')" novalidate>
-<div class="field"><label>Naam *</label><input id="aName" placeholder="Tumhara naam" autocomplete="name"><p class="err" id="eName2">Naam likhna zaroori hai.</p></div>
-<div class="field"><label>WhatsApp Number ya Email *</label><input id="aContact" placeholder="Jaise: 98XXXXXXXX ya name@example.com" autocomplete="email"><p class="err" id="eContact">Sahi WhatsApp number (10 digit) ya sahi email likho.</p></div>
-<div class="field"><label>Interest Skill</label><select id="aSkill">${SKILLS.map(function(x){return '<option>'+x.name+'</option>'}).join('')}</select></div>
-<button class="btn btn-p" style="width:100%" type="submit">WhatsApp Par Shuruaat Karo →</button>
-<p class="tiny" style="margin-top:12px;text-align:center">Button dabane par WhatsApp khulega, details ready milengi — bas Send dabana hai.</p>
-</form>
-<p class="tiny" style="margin-top:14px;text-align:center">Pehle se account hai? <button class="flink" style="display:inline;color:var(--cyan);padding:0;min-height:0" onclick="go('login')">Login karo</button></p>
-</div></div></section>`};
+PAGES.signup=function(){return authPageHtml('signup')};
+
 
 PAGES.skills=function(){return `<section class="blk"><span class="eyebrow">Explore Skills</span><h2>8 Practical <span class="grad">Skill Tracks</span></h2>
 <p class="lead">Har skill ke saath level, estimated time, topics aur ek practice task. Card par click karke poora roadmap dekho.</p>
@@ -564,7 +597,7 @@ PAGES.opportunities=function(){return `<section class="blk"><span class="eyebrow
 
 PAGES.assistant=function(){return `<section class="blk"><span class="eyebrow">NEXORA AI Assistant</span><h2>Seekho, career banao — <span class="grad">AI se poochho</span></h2>
 <p class="lead">Learning assistant, career guidance, resume suggestions aur project recommendations — ek hi chat mein.</p>
-<div class="notice cy"><b>NEXORA Guidance:</b> Ye assistant NEXORA ki built-in guidance se jawab deta hai — skill roadmaps, resume, interview aur project topics par. Yahan password ya personal documents kabhi mat likho. Zyada personal guidance chahiye to <a href="https://wa.me/919712545922?text=Namaste%20NEXORA%2C%20mujhe%20career%20guidance%20chahiye." target="_blank" rel="noopener">WhatsApp par baat karo ↗</a></div>
+<div class="notice cy"><b>NEXORA Guidance:</b> Ye assistant NEXORA ki built-in guidance se jawab deta hai — skill roadmaps, resume, interview aur project topics par. Yahan password, OTP ya personal documents kabhi mat likho. Zyada personal guidance chahiye to <a href="https://wa.me/919712545922?text=Namaste%20NEXORA%2C%20mujhe%20career%20guidance%20chahiye." target="_blank" rel="noopener">WhatsApp par baat karo ↗</a></div>
 <div class="panel">
 <div class="filters" style="margin-top:0">
 <button class="chip" onclick="askBot('video editing roadmap')">🎬 Video Editing Roadmap</button>
@@ -596,12 +629,13 @@ PAGES.about=function(){return `<section class="blk"><span class="eyebrow">About 
 <li><b>Verified opportunities</b> — sirf review ki gayi official listings par "Verified" label hota hai, aur apply karna hamesha free hai.</li>
 <li><b>Creator Program</b> — creators apni original educational video submit karte hain; review ke baad video platform par lagta hai aur payment views aur quality ke hisaab se, approval ke time tay terms par hota hai.</li>
 <li><b>Market payments</b> — paid ebooks ka payment Razorpay ke secure page par hota hai, ebook email par bheja jata hai.</li>
-<li><b>Account aur madad</b> — login/account ki madad aur personal guidance ke liye WhatsApp ya Contact page se seedha NEXORA team se baat karo. NEXORA form ya chat mein password kabhi nahi maangta.</li></ul></div>
+<li><b>Account aur login</b> — email OTP, phone OTP ya password se login karo. OTP/password sirf login page par dalo, kisi ke saath share mat karo — NEXORA team chat ya call par ye kabhi nahi maangti.</li></ul></div>
 <div class="cta-row"><button class="btn btn-p" onclick="go('explore')">Explore Karo</button><button class="btn btn-g" onclick="go('contact')">Contact Karo</button></div>
 </section>`};
 
 PAGES.creator=function(){return `<section class="blk"><span class="eyebrow">🎥 NEXORA Creator Program</span><h2>Creator Bano — <span class="grad">Apni Video Dalo</span></h2>
 <p class="lead">Tum YouTube par educational videos banate ho? Apni video NEXORA par lagao. Students yahan seekhenge, tumhare channel ko naye viewers milenge, aur <b style="color:#fff">views ke hisaab se payment</b> ka mauka bhi milega. Creator ka fayda, NEXORA website/app ka promotion — dono ka saath.</p>
+<div class="notice cy"><b>Account se submit karo:</b> <a href="#login" onclick="go('login');return false">Login karo</a> to video tumhare account se jud jayegi aur status + payout dashboard mein dikhega. Bina login ke neeche wala form WhatsApp se bhej sakte ho.</div>
 <div class="notice cy"><b>Submit kaise hoga:</b> Form bharo — tumhari details taiyaar ho jayengi, phir ek tap mein WhatsApp se seedha NEXORA team ko bhej do. Review ka jawab tumhare diye contact par aayega. <b>Submit karne ki koi fees nahi hai.</b></div>
 
 <h3 class="sora" style="font-size:1.35rem;margin:28px 0 4px">Kaise kaam karega?</h3>
@@ -627,7 +661,7 @@ PAGES.creator=function(){return `<section class="blk"><span class="eyebrow">🎥
 
 <div class="two" style="margin-top:26px">
 <div class="panel"><h3 class="sora" style="font-size:1.25rem">📤 Apni Video Submit Karo</h3>
-<p class="small mut">Password, bank ya payment detail yahan kabhi mat likho — NEXORA ye form mein kabhi nahi maangta. Payment ki baat sirf approval ke baad, seedha tumse hogi.</p>
+<p class="small mut">Password, OTP, bank ya payment detail yahan kabhi mat likho — ye sirf login page ke liye hain, kisi ke saath share mat karo. Payment ki baat sirf approval ke baad, seedha tumse hogi.</p>
 <form onsubmit="return submitCreator(event)" novalidate style="margin-top:14px">
 <div class="field"><label>Tumhara Naam *</label><input id="crName" placeholder="Jaise: Aarav Patel" autocomplete="name"><p class="err" id="eCrName">Naam likhna zaroori hai.</p></div>
 <div class="field"><label>Channel Ka Naam</label><input id="crChannel" placeholder="Jaise: Aarav Tech Hindi"></div>
@@ -665,7 +699,7 @@ PAGES.contact=function(){return `<section class="blk"><span class="eyebrow">Cont
 <div class="field"><label>Topic</label><select id="cTopic"><option>General Sawal</option><option>Skill / Course Suggestion</option><option>Galat / Fraud Listing Report</option><option>Opportunity Submit Karna Hai</option><option>Business / Partnership</option></select></div>
 <div class="field"><label>Message *</label><textarea id="cMsg" rows="4" placeholder="Apna message likho…"></textarea><p class="err" id="eMsg">Message likhna zaroori hai (kam se kam 10 akshar).</p></div>
 <button class="btn btn-p" type="submit">WhatsApp Par Bhejo →</button>
-<p class="tiny" style="margin-top:12px">Password, OTP, bank ya Aadhaar detail yahan kabhi mat likho — NEXORA ye kabhi nahi maangta.</p>
+<p class="tiny" style="margin-top:12px">Password, OTP, bank ya Aadhaar detail yahan kabhi mat likho — NEXORA team ye chat mein kabhi nahi maangti.</p>
 </form></div>
 <div>
 <div class="card"><div class="icon">💬</div><h3>WhatsApp</h3><p>Business WhatsApp par seedha message karo.</p><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text=Namaste%20NEXORA%2C%20mujhe%20career%20platform%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" style="margin-top:10px">WhatsApp Kholo ↗</a></div>
@@ -673,43 +707,65 @@ PAGES.contact=function(){return `<section class="blk"><span class="eyebrow">Cont
 <div class="card" style="margin-top:16px"><div class="icon">🛡️</div><h3>Fraud Report</h3><p>Koi NEXORA ke naam par paisa maange to turant yahan report karo. Apply karna hamesha free hai.</p></div>
 </div></div></section>`};
 
-PAGES.login=function(){return `<section class="blk"><div style="max-width:480px;margin:0 auto">
-<span class="eyebrow">Login / Signup</span><h2>Apna <span class="grad">account</span></h2>
-<div class="notice cy"><b>Account ki madad WhatsApp par milti hai:</b> Apna contact bharo, button dabao — NEXORA team WhatsApp par tumhe login/account mein guide karegi. <b>Password yahan kabhi mat likho</b> — NEXORA form ya chat mein password nahi maangta.</div>
-<div class="panel">
-<div class="filters" style="margin-top:0"><button class="chip on" id="tabLogin" onclick="authTab(true)">Login</button><button class="chip" id="tabSignup" onclick="authTab(false)">Signup</button></div>
-<form onsubmit="return submitAccount(event,authMode)" novalidate>
-<div class="field hidden" id="fName"><label>Naam *</label><input id="aName" placeholder="Tumhara naam" autocomplete="name"><p class="err" id="eName2">Naam likhna zaroori hai.</p></div>
-<div class="field"><label>WhatsApp Number ya Email *</label><input id="aContact" placeholder="Jaise: 98XXXXXXXX ya name@example.com" autocomplete="email"><p class="err" id="eContact">Sahi WhatsApp number (10 digit) ya sahi email likho.</p></div>
-<div class="field hidden" id="fSkill"><label>Interest Skill</label><select id="aSkill">${SKILLS.map(function(x){return '<option>'+x.name+'</option>'}).join('')}</select></div>
-<button class="btn btn-p" style="width:100%" type="submit" id="authBtn">WhatsApp Par Login Help Lo →</button>
-</form>
-<p class="tiny" style="margin-top:14px;text-align:center">Button dabane par WhatsApp khulega, details ready milengi — bas Send dabana hai. Seekhna bina account ke bhi bilkul free hai.</p>
-<div class="row" style="justify-content:center;margin-top:8px"><button class="btn btn-g btn-sm" onclick="go('signup')">Naya Account? Signup →</button><button class="btn btn-g btn-sm" onclick="go('dashboard')">Mera Dashboard →</button><button class="btn btn-g btn-sm" onclick="go('contact')">Contact Karo</button></div>
-</div></div></section>`};
+PAGES.login=function(){return authPageHtml('login')};
 
-PAGES.dashboard=function(){var savedList=Object.keys(saved).filter(function(k){return saved[k]});var doneP=PROJECTS.filter(function(p,i){return p.steps.every(function(_,j){return doneChecks[i+'-'+j]})}).length;
-var stepsDone=Object.keys(doneChecks).filter(function(k){return doneChecks[k]}).length;
-return `<section class="blk"><span class="eyebrow">User Dashboard</span><h2>Namaste, <span class="grad">Learner</span> 👋</h2>
-<p class="lead">Tumhari seekhne ki progress ek jagah — jo save karoge aur project steps tick karoge, woh yahan dikhega.</p>
-<div class="grid c4">
-<div class="card"><div class="icon">⭐</div><h3>${savedList.length}</h3><p>Saved resources / skills</p></div>
-<div class="card"><div class="icon">✅</div><h3>${doneP} / ${PROJECTS.length}</h3><p>Projects complete</p></div>
-<div class="card"><div class="icon">🔥</div><h3>${stepsDone}</h3><p>Project steps complete</p></div>
-<div class="card"><div class="icon">📄</div><h3>Resume</h3><p>Builder mein banao, download karo</p><button class="btn btn-g btn-sm" onclick="go('resume')" style="margin-top:8px">Resume Banao →</button></div>
-</div>
-<div class="two" style="margin-top:20px">
-<div class="panel"><h3>⭐ Mere Saved Items</h3>${savedList.length?'<ul class="tight">'+savedList.map(function(k){return '<li>'+esc(savedLabel(k))+'</li>'}).join('')+'</ul>':'<p class="mut">Abhi kuch save nahi kiya. Skills ya resources par ☆ Save dabao, yahan dikhega.</p><button class="btn btn-g btn-sm" onclick="go(\'learn\')">Learn Kholo →</button>'}</div>
-<div class="panel"><h3>🎒 Project Progress</h3>${PROJECTS.map(function(p,i){var d=p.steps.filter(function(_,j){return doneChecks[i+'-'+j]}).length;return '<p class="small" style="margin:12px 0 2px"><b>'+p.t+'</b> <span class="tiny">'+d+'/'+p.steps.length+'</span></p><div class="progress"><i style="width:'+Math.round(d/p.steps.length*100)+'%"></i></div>'}).join('')}</div>
-</div>
-<div class="panel" style="margin-top:20px"><h3>👤 Meri Profile</h3><p class="mut">Naam, city, interest skill aur portfolio link NEXORA team ke saath WhatsApp par update karo. Koi public profile ya user directory nahi hai — tumhari jaankari sirf tumhe aur NEXORA team ko dikhti hai.</p><div class="row" style="margin-top:12px"><a class="btn btn-p btn-sm" href="https://wa.me/919712545922?text=Namaste%20NEXORA%2C%20mujhe%20apni%20profile%20update%20karni%20hai." target="_blank" rel="noopener">WhatsApp Par Profile Update Karo ↗</a><button class="btn btn-g btn-sm" onclick="go('learn')">Seekhna Jaari Rakho →</button></div></div>
-</section>`};
+PAGES.dashboard=function(){
+ var savedList=Object.keys(saved).filter(function(k){return saved[k]});
+ var doneP=PROJECTS.filter(function(p,i){return p.steps.every(function(_,j){return doneChecks[i+'-'+j]})}).length;
+ var stepsDone=Object.keys(doneChecks).filter(function(k){return doneChecks[k]}).length;
+ var u=AUTH.user;
+ var head,accountCard,creatorCard;
+ if(u){
+  var meta=u.user_metadata||{};
+  var name=meta.full_name||meta.name||'NEXORA Learner';
+  var role=(meta.role==='creator')?'🎥 Creator':'🎓 Student';
+  var contact=u.email||u.phone||'—';
+  head='<div class="dash-head"><div class="avatar-big" aria-hidden="true">'+esc(name.trim().charAt(0).toUpperCase()||'N')+'</div><div style="flex:1;min-width:210px"><span class="eyebrow">Mera Dashboard</span><h2 style="margin:4px 0 2px">Namaste, <span class="grad">'+esc(name)+'</span> 👋</h2><p class="mut" style="margin:0">'+role+' &nbsp;•&nbsp; '+esc(contact)+'</p></div><button class="btn btn-g" onclick="authLogout()">Logout</button></div>';
+  accountCard='<div class="panel"><h3>👤 Mera Account</h3><div class="kv">'
+   +'<div><span>Naam</span><b>'+esc(name)+'</b></div>'
+   +'<div><span>Role</span><b>'+role+'</b></div>'
+   +'<div><span>Email / Mobile</span><b>'+esc(contact)+'</b></div>'
+   +'<div><span>Creator Status</span><b id="dashCreatorStatus">'+(meta.role==='creator'?'Creator — video review ke baad publish hoga':'Student — creator banna hai to video submit karo')+'</b></div>'
+   +'<div><span>Payout Baki</span><b id="dashPayout">Check ho raha hai…</b></div>'
+   +'</div><p class="tiny" style="margin-top:12px">Payout views aur quality ke hisaab se hota hai. Terms approval ke time tay hote hain — koi fixed ya guaranteed rakam ka vaada nahi hai.</p>'
+   +'<div class="row" style="margin-top:12px"><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent('Namaste NEXORA, main '+name+'. Mujhe apne account/payout ke baare mein jaankari chahiye.')+'" target="_blank" rel="noopener">WhatsApp Par Baat Karo ↗</a><button class="btn btn-g btn-sm" onclick="authLogout()">Logout Karo</button></div></div>';
+  creatorCard='<div class="panel" style="margin-top:20px"><h3>🎥 Meri Videos</h3><div id="myVideos"><p class="mut">Tumhari videos load ho rahi hain…</p></div>'
+   +'<h3 style="margin-top:26px">📤 Nayi Video Submit Karo</h3>'
+   +'<p class="small mut">Video tumhare account se jud jayegi. Sirf apni original educational video dalo — review ke baad hi website par lagegi. Submit karna bilkul free hai.</p>'
+   +'<form onsubmit="return submitMyVideo(event)" novalidate style="margin-top:14px">'
+   +'<div class="field"><label>Video Ka Title *</label><input id="mvTitle" class="auth-input" placeholder="Jaise: CapCut Mein Captions Kaise Lagaye"></div>'
+   +'<div class="field"><label>YouTube Video Link *</label><input id="mvLink" class="auth-input" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></div>'
+   +'<div class="field"><label>Category *</label><select id="mvCat" class="auth-input"><option value="">Category chuno…</option>'+SKILLS.map(function(x){return '<option>'+x.name+'</option>'}).join('')+'<option>Career / Resume</option><option>Other Educational</option></select></div>'
+   +'<div id="mvStatus"></div>'
+   +'<button class="btn btn-p big-btn" type="submit" id="mvBtn">🎥 Video Submit Karo (Free)</button></form></div>';
+ }else{
+  head='<span class="eyebrow">Mera Dashboard</span><h2>Namaste, <span class="grad">Learner</span> 👋</h2>'
+   +'<p class="lead">Login karne par yahan tumhara naam, tumhari videos, creator status aur payout baki dikhega. Bina login ke bhi seekhna bilkul free hai — tumhari is page wali progress neeche dikh rahi hai.</p>'
+   +'<div class="cta-row"><button class="btn btn-p" onclick="go(\'login\')">🔑 Login Karo</button><button class="btn btn-g" onclick="go(\'signup\')">✍️ Naya Account Banao</button></div>'
+   +(authConfigured()?'':'<div class="setup-note" style="max-width:720px"><b>🔧 Login setup chal raha hai:</b> Email OTP, phone OTP aur password — teeno ka poora system taiyaar hai. Live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai. Tab tak seekhna free hai, aur creator video WhatsApp se submit ho sakti hai.</div>');
+  accountCard='<div class="panel"><h3>🎥 Creator Bano</h3><p class="mut">Apni original educational video submit karo — review ke baad woh NEXORA par lagegi, channel ke naam ke saath, aur views ke hisaab se payment ka mauka milega.</p><div class="row" style="margin-top:12px"><button class="btn btn-p btn-sm" onclick="go(\'creator\')">Video Submit Karo →</button><button class="btn btn-g btn-sm" onclick="go(\'login\')">Login Karo</button></div></div>';
+  creatorCard='';
+ }
+ return '<section class="blk">'+head
+ +'<div class="grid c4" style="margin-top:24px">'
+ +'<div class="card"><div class="icon">⭐</div><h3>'+savedList.length+'</h3><p>Saved resources / skills</p></div>'
+ +'<div class="card"><div class="icon">✅</div><h3>'+doneP+' / '+PROJECTS.length+'</h3><p>Projects complete</p></div>'
+ +'<div class="card"><div class="icon">🔥</div><h3>'+stepsDone+'</h3><p>Project steps complete</p></div>'
+ +'<div class="card"><div class="icon">📄</div><h3>Resume</h3><p>Builder mein banao, download karo</p><button class="btn btn-g btn-sm" onclick="go(\'resume\')" style="margin-top:8px">Resume Banao →</button></div>'
+ +'</div>'
+ +'<div class="two" style="margin-top:20px">'+accountCard
+ +'<div class="panel"><h3>⭐ Mere Saved Items</h3>'+(savedList.length?'<ul class="tight">'+savedList.map(function(k){return '<li>'+esc(savedLabel(k))+'</li>'}).join('')+'</ul>':'<p class="mut">Abhi kuch save nahi kiya. Skills ya resources par ☆ Save dabao, yahan dikhega.</p><button class="btn btn-g btn-sm" onclick="go(\'learn\')">Learn Kholo →</button>')
+ +'<h3 style="margin-top:22px">🎒 Project Progress</h3>'+PROJECTS.map(function(p,i){var d=p.steps.filter(function(_,j){return doneChecks[i+'-'+j]}).length;return '<p class="small" style="margin:12px 0 2px"><b>'+p.t+'</b> <span class="tiny">'+d+'/'+p.steps.length+'</span></p><div class="progress"><i style="width:'+Math.round(d/p.steps.length*100)+'%"></i></div>'}).join('')
+ +'</div></div>'
+ +creatorCard
+ +'</section>'};
+
 
 PAGES.privacy=function(){return `<section class="blk"><span class="eyebrow">Privacy Policy</span><h2>Tumhari jaankari, <span class="grad">tumhari marzi</span></h2>
 <div class="panel" style="margin-top:18px;line-height:1.75;color:var(--mut)">
 <p><b style="color:#fff">Minimal jaankari:</b> NEXORA sirf wahi jaankari maangta hai jo seekhne ke liye zaroori ho. Password, financial jaankari ya identity documents ordinary forms mein kabhi nahi maange jate.</p>
 <p><b style="color:#fff">Koi public directory nahi:</b> User records kabhi public nahi hote. Strangers ke beech direct messaging nahi hoti.</p>
-<p><b style="color:#fff">Tumhara data:</b> Resume builder ki details aur saved items sirf tumhare browser session mein rehte hain. Account ya guidance ke liye tum WhatsApp/Contact se jo jaankari khud bhejte ho, wahi NEXORA team ke paas jaati hai.</p>
+<p><b style="color:#fff">Tumhara data:</b> Resume builder ki details aur saved items sirf tumhare browser session mein rehte hain. Login ke liye email/mobile aur account jaankari Supabase Auth mein surakshit rehti hai; password hum kabhi nahi dekh sakte. Creator video aur payout ki jaankari tumhare account se judi rehti hai aur public nahi hoti.</p>
 <p><b style="color:#fff">Baccho ki safety:</b> Forms age-appropriate rakhe gaye hain. 18 se kam umar ke learners ko parents/guardian ki jaankari mein platform use karna chahiye.</p>
 <p><b style="color:#fff">Indian law:</b> NEXORA applicable Indian privacy aur child-safety requirements ka paalan karne ke liye design kiya gaya hai. Real accounts launch hone par poori policy update hogi.</p>
 </div></section>`};
@@ -725,7 +781,7 @@ PAGES.terms=function(){return `<section class="blk"><span class="eyebrow">Terms 
 
 /* ============ ROUTING & NAV ============ */
 var NAV=[['home','nav_home','🏠'],['explore','nav_explore','🧭'],['learn','nav_learn','📚'],['projects','nav_projects','🎒'],['career','nav_career','🗺️'],['opportunities','nav_opportunities','💼'],['assistant','nav_assistant','🤖'],['market','nav_market','🛒'],['creator','nav_creator','🎥'],['about','nav_about','✦'],['contact','nav_contact','💬']];
-var TITLES={home:'NEXORA — Empowering Every Potential.',explore:'Explore — NEXORA',learn:'NEXORA Learn — Skills & Roadmaps',skills:'Explore Skills — NEXORA',resources:'Learning Resources — NEXORA',projects:'NEXORA Projects — Practical Assignments',career:'NEXORA Career — Resume, Interview, Roadmaps',resume:'Resume Builder — NEXORA',interview:'Interview Preparation — NEXORA',opportunities:'NEXORA Opportunities — Internships, Jobs, Scholarships',assistant:'NEXORA AI Assistant',market:'NEXORA Market — Ebooks & Services',creator:'Creator Bano — Apni Video Dalo | NEXORA',about:'About NEXORA',contact:'Contact — NEXORA',login:'Login — NEXORA',signup:'Signup — NEXORA',dashboard:'User Dashboard — NEXORA',privacy:'Privacy Policy — NEXORA',terms:'Terms of Use — NEXORA'};
+var TITLES={home:'NEXORA — Empowering Every Potential.',explore:'Explore — NEXORA',learn:'NEXORA Learn — Skills & Roadmaps',skills:'Explore Skills — NEXORA',resources:'Learning Resources — NEXORA',projects:'NEXORA Projects — Practical Assignments',career:'NEXORA Career — Resume, Interview, Roadmaps',resume:'Resume Builder — NEXORA',interview:'Interview Preparation — NEXORA',opportunities:'NEXORA Opportunities — Internships, Jobs, Scholarships',assistant:'NEXORA AI Assistant',market:'NEXORA Market — Ebooks & Services',creator:'Creator Bano — Apni Video Dalo | NEXORA',about:'About NEXORA',contact:'Contact — NEXORA',login:'Login — Email OTP, Phone OTP, Password | NEXORA',signup:'Naya Account Banao — NEXORA',dashboard:'Mera Dashboard — NEXORA',privacy:'Privacy Policy — NEXORA',terms:'Terms of Use — NEXORA'};
 function renderNav(){
  document.getElementById('topnav').innerHTML=NAV.map(function(n){return '<button class="'+(current===n[0]?'on':'')+'" onclick="go(\''+n[0]+'\')">'+t(n[1])+'</button>'}).join('');
  var bn=[['home','bn_home','🏠'],['learn','bn_learn','📚'],['career','bn_career','🗺️'],['assistant','bn_ai','🤖'],['dashboard','bn_profile','👤']];
@@ -734,7 +790,7 @@ function renderNav(){
 function go(page){if(!PAGES[page])page='home';current=page;stopTimer();
  document.getElementById('app').innerHTML='<div class="page on">'+PAGES[page]()+'</div>';
  document.title=TITLES[page]||TITLES.home;renderNav();closeModal();
- if(page==='creator')creatorDeclared=false;if(page==='resume')updResume();if(page==='explore')filterExplore();
+ if(page==='creator')creatorDeclared=false;if(page==='resume')updResume();if(page==='explore')filterExplore();if(page==='login'||page==='signup')renderAuth();if(page==='dashboard')loadMyVideos();updateHeaderAuth();
  window.scrollTo({top:0,behavior:'smooth'});
  try{history.replaceState(null,'','#'+page)}catch(e){}
 }
@@ -862,37 +918,450 @@ function sendContact(e){e.preventDefault();var name=gv('cName'),msg=gv('cMsg');
  if(!name||msg.length<10){toast('Form mein kuch adhura hai — laal message dekho.');return false}
  var text='Namaste NEXORA, main '+name+'.\nTopic: '+document.getElementById('cTopic').value+'\n\n'+msg;
  window.open('https://wa.me/919712545922?text='+encodeURIComponent(text),'_blank');toast('WhatsApp khul raha hai — wahan Send dabao ✅');return false}
-var authMode='login';
-function authTab(login){authMode=login?'login':'signup';
- document.getElementById('tabLogin').classList.toggle('on',login);document.getElementById('tabSignup').classList.toggle('on',!login);
- document.getElementById('fName').classList.toggle('hidden',login);
- var fs=document.getElementById('fSkill');if(fs)fs.classList.toggle('hidden',login);
- document.getElementById('authBtn').textContent=login?'WhatsApp Par Login Help Lo →':'WhatsApp Par Shuruaat Karo →'}
-function submitAccount(e,mode){e.preventDefault();
- var name=gv('aName'),contact=gv('aContact');
- var nameWrap=document.getElementById('fName');
- var needName=(mode==='signup')||(nameWrap&&!nameWrap.classList.contains('hidden'));
- var nameErr=document.getElementById('eName2');
- if(needName&&nameErr){var okName=name.length>=2;nameErr.style.display=okName?'none':'block';if(!okName){toast('Naam likhna zaroori hai.');return false}}
- var digits=contact.replace(/[\s-]/g,'').replace(/^\+91/,'').replace(/^91(?=\d{10}$)/,'');
- var okContact=/^[6-9]\d{9}$/.test(digits)||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(contact);
- document.getElementById('eContact').style.display=okContact?'none':'block';
- if(!okContact){toast('Sahi WhatsApp number ya email likho.');return false}
- var skillEl=document.getElementById('aSkill');
- var skill=(skillEl&&(!document.getElementById('fSkill')||!document.getElementById('fSkill').classList.contains('hidden')))?skillEl.value:'';
- var text=(mode==='signup'
-   ?'Namaste NEXORA, main naya account shuru karna chahta/chahti hoon.'
-   :'Namaste NEXORA, mujhe apne account/login mein madad chahiye.')
-   +(name?'\nNaam: '+name:'')+'\nContact: '+contact+(skill?'\nInterest Skill: '+skill:'');
- window.open('https://wa.me/919712545922?text='+encodeURIComponent(text),'_blank');
- toast('WhatsApp khul raha hai — wahan Send dabao, NEXORA team guide karegi ✅');
- return false}
+/* ============================================================
+   NEXORA LOGIN SYSTEM — Email OTP + Phone OTP + Password
+   Backend: Supabase Auth (owner ka apna project)
+
+   ★ OWNER KE LIYE SETUP (live OTP ke liye ye zaroori hai) ★
+   1. Supabase Dashboard → Project Settings → API →
+      "anon public" key copy karke neeche SUPABASE_CONFIG.anonKey
+      mein dalo. (Service-role / secret key yahan KABHI mat dalo.)
+   2. Authentication → Providers → Email ON karo.
+      Email OTP ke 6-digit code ke liye: Authentication →
+      Email Templates → "Magic Link" template mein
+      {{ .Token }} likho, taaki email mein code aaye
+      (sirf link nahi).
+   3. Phone OTP ke liye: Authentication → Providers → Phone ON
+      karo aur ek SMS provider (Twilio / MessageBird / Vonage
+      aadi) connect karo. SMS provider bina phone par OTP
+      nahi jayega — SMS ka kharcha provider ke hisaab se lagega.
+   4. Authentication → URL Configuration mein website ka
+      address (Site URL + Redirect URLs) add karo, taaki
+      email confirm / password reset link sahi jagah khule.
+   5. Dashboard ki "Meri Videos + Payout" ke liye Supabase
+      SQL Editor mein ye table banao (RLS ke saath):
+
+      create table public.creator_videos (
+        id uuid primary key default gen_random_uuid(),
+        user_id uuid not null references auth.users(id),
+        creator_name text,
+        title text not null,
+        video_url text not null,
+        category text,
+        status text not null default 'pending',
+        views bigint not null default 0,
+        payout_due numeric not null default 0,
+        created_at timestamptz not null default now()
+      );
+      alter table public.creator_videos enable row level security;
+      create policy "apni video dekho" on public.creator_videos
+        for select using (auth.uid() = user_id);
+      create policy "apni video dalo" on public.creator_videos
+        for insert with check (auth.uid() = user_id);
+
+   Jab tak anon key nahi dali jati, page saaf batata hai ki
+   login setup chal raha hai — koi jhootha "OTP bhej diya"
+   ya "login ho gaya" nahi dikhaya jata.
+   ============================================================ */
+var SUPABASE_CONFIG={
+ url:'https://wdwxeoleyeeaetzejemd.supabase.co',
+ anonKey:'sb_publishable_vvMRn6RIiaBXKTkcRN0ERQ_VRIo3Gv5' /* ← OWNER: Supabase Dashboard → Settings → API se "anon public" key yahan dalo */
+};
+function authConfigured(){
+ var k=String(SUPABASE_CONFIG.anonKey||'').trim();
+ return k.length>30 && k.indexOf('YAHAN_')!==0 && (k.indexOf('eyJ')===0 || k.indexOf('sb_publishable_')===0);
+}
+var AUTH={user:null,client:null,method:'emailOtp',mode:'login',role:'student',channel:'',identifier:'',name:'',resendTimer:null};
+function authClient(){
+ if(!authConfigured())return null;
+ if(AUTH.client)return AUTH.client;
+ if(window.supabase&&window.supabase.createClient){
+  AUTH.client=window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);
+  return AUTH.client;
+ }
+ return null;
+}
+function authPageHtml(mode){
+ AUTH.mode=(mode==='signup')?'signup':'login';
+ if(AUTH.method==='verify')AUTH.method='emailOtp';
+ return '<section class="blk"><div class="auth-wrap">'
+ +'<div style="text-align:center"><span class="pill">🔐 NEXORA Account</span>'
+ +'<h2 style="margin-top:14px">Login karo, <span class="grad">apna dashboard</span> pao</h2>'
+ +'<p class="mut" style="line-height:1.65;max-width:480px;margin:0 auto">Email OTP, phone OTP ya password — jo aasan lage woh chuno. Login ke baad tumhari videos, creator status aur payout ek jagah dikhega.</p></div>'
+ +'<div id="authBox" style="margin-top:22px"></div>'
+ +'<p class="tiny" style="text-align:center;margin-top:16px;line-height:1.7">🛡️ OTP aur password sirf isi NEXORA login page par dalo.<br>Kisi ko bhi — NEXORA team ko bhi — OTP ya password kabhi mat batao.</p>'
+ +'</div></section>';
+}
+function renderAuth(){
+ var box=document.getElementById('authBox');if(!box)return;
+ if(AUTH.user){
+  var meta=AUTH.user.user_metadata||{};
+  var name=meta.full_name||meta.name||'NEXORA Learner';
+  box.innerHTML='<div class="auth-card" style="text-align:center"><div class="avatar-big" style="margin:0 auto 14px">'+esc(name.trim().charAt(0).toUpperCase()||'N')+'</div>'
+  +'<h3 class="sora" style="font-size:1.35rem">Tum login ho ✅</h3><p class="mut">'+esc(name)+' • '+esc(AUTH.user.email||AUTH.user.phone||'')+'</p>'
+  +'<button class="btn btn-p big-btn" onclick="go(\'dashboard\')">Mera Dashboard Kholo →</button>'
+  +'<div class="auth-links"><button onclick="authLogout()">Logout karo</button></div></div>';
+  return;
+ }
+ var m=AUTH.method,signup=AUTH.mode==='signup';
+ var html='<div class="auth-card">'
+ +'<div class="auth-tabs" role="tablist"><button class="'+(!signup?'on':'')+'" onclick="setAuthMode(\'login\')">Login</button><button class="'+(signup?'on':'')+'" onclick="setAuthMode(\'signup\')">Naya Account</button></div>'
+ +'<label>Tareeka chuno</label><div class="method-grid">'
+ +'<button class="method-btn'+(m==='emailOtp'?' on':'')+'" onclick="setAuthMethod(\'emailOtp\')"><span class="mi">📧</span>Email OTP<small>Email par 6-digit code</small></button>'
+ +'<button class="method-btn'+(m==='phoneOtp'?' on':'')+'" onclick="setAuthMethod(\'phoneOtp\')"><span class="mi">📱</span>Phone OTP<small>SMS par 6-digit code</small></button>'
+ +'<button class="method-btn'+(m==='password'?' on':'')+'" onclick="setAuthMethod(\'password\')"><span class="mi">🔑</span>Password<small>Email + password</small></button>'
+ +'</div>';
+ if(m==='verify'){
+  html+=authVerifyHtml();
+ }else if(AUTH.mode==='forgot'){
+  html+='<h3 class="sora" style="font-size:1.2rem">Password bhool gaye?</h3>'
+  +'<p class="mut small" style="line-height:1.65">Apna email dalo. Password badalne ka link usi email par bheja jayega.</p>'
+  +'<form onsubmit="return authForgot(event)" novalidate style="margin-top:14px">'
+  +'<div class="field"><label>Email *</label><input id="auEmail" class="auth-input" type="email" placeholder="name@example.com" autocomplete="email" value="'+esc(AUTH.identifier)+'"></div>'
+  +'<div id="auStatus"></div>'
+  +'<button class="btn btn-p big-btn" type="submit" id="auBtn">Reset Link Bhejo →</button></form>'
+  +'<div class="auth-links"><button onclick="setAuthMode(\'login\')">← Login par wapas</button></div>';
+ }else{
+  html+='<form onsubmit="return authSubmit(event)" novalidate>';
+  if(signup){
+   html+='<div class="field"><label>Tumhara Naam *</label><input id="auName" class="auth-input" placeholder="Jaise: Aarav Patel" autocomplete="name" value="'+esc(AUTH.name)+'"></div>'
+   +'<div class="field"><label>Tum kaun ho? *</label><div class="role-grid">'
+   +'<button type="button" class="role-btn'+(AUTH.role==='student'?' on':'')+'" onclick="setAuthRole(\'student\')"><span class="ri">🎓</span><b>Student</b><span>Skill seekhna hai, career banana hai</span></button>'
+   +'<button type="button" class="role-btn'+(AUTH.role==='creator'?' on':'')+'" onclick="setAuthRole(\'creator\')"><span class="ri">🎥</span><b>Creator</b><span>Apni video dalni hai, views par payment</span></button>'
+   +'</div></div>';
+  }
+  if(m==='emailOtp'){
+   html+='<div class="field"><label>Email *</label><input id="auEmail" class="auth-input" type="email" placeholder="name@example.com" autocomplete="email" value="'+esc(AUTH.identifier)+'">'
+   +'<p class="tiny" style="margin-top:7px">Is email par 6-digit OTP aayega. Password yaad rakhne ki tension nahi.</p></div>';
+  }else if(m==='phoneOtp'){
+   html+='<div class="field"><label>Mobile Number *</label><div class="phone-row"><span class="cc">🇮🇳 +91</span><input id="auPhone" class="auth-input" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" autocomplete="tel" value="'+esc(AUTH.identifier.replace(/^\+91/,''))+'"></div>'
+   +'<p class="tiny" style="margin-top:7px">Is number par SMS se 6-digit OTP aayega.</p></div>';
+  }else{
+   html+='<div class="field"><label>Email *</label><input id="auEmail" class="auth-input" type="email" placeholder="name@example.com" autocomplete="email" value="'+esc(AUTH.identifier)+'"></div>'
+   +'<div class="field"><label>Password *</label><div class="pass-wrap"><input id="auPass" class="auth-input" type="password" placeholder="'+(signup?'Kam se kam 6 akshar ka password banao':'Apna password dalo')+'" autocomplete="'+(signup?'new-password':'current-password')+'"><button type="button" class="pass-toggle" onclick="togglePass(this)">Dikhao</button></div>'
+   +(signup?'<p class="tiny" style="margin-top:7px">Password kisi ke saath share mat karo. NEXORA team bhi kabhi nahi maangegi.</p>':'')+'</div>';
+  }
+  html+='<div id="auStatus"></div>'
+  +'<button class="btn btn-p big-btn" type="submit" id="auBtn">'
+  +(m==='password'?(signup?'✍️ Account Banao':'🔑 Login Karo'):'📩 OTP Bhejo')
+  +'</button></form>';
+  if(m==='password'&&!signup)html+='<div class="auth-links"><button onclick="setAuthMode(\'forgot\')">Password bhool gaye?</button></div>';
+  html+='<div class="auth-links">'
+  +(signup?'<button onclick="setAuthMode(\'login\')">Pehle se account hai? Login karo</button>':'<button onclick="setAuthMode(\'signup\')">Naya account banao</button>')
+  +'<button onclick="go(\'dashboard\')">Dashboard dekho</button></div>';
+ }
+ if(!authConfigured()){
+  html+='<div class="setup-note"><b>🔧 Login abhi setup ho raha hai.</b> Teeno tareeke taiyaar hain — live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai, isliye abhi OTP nahi aayega. Seekhna bina login ke bilkul free hai.'
+  +'<div style="margin-top:10px"><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent('Namaste NEXORA, mujhe login/account ke baare mein jaankari chahiye.')+'" target="_blank" rel="noopener">WhatsApp Par Madad Lo ↗</a></div></div>';
+ }
+ html+='</div>';
+ box.innerHTML=html;
+ var first=box.querySelector(m==='verify'?'.otp-box':'input');
+ if(first&&window.innerWidth>700)first.focus();
+}
+function authVerifyHtml(){
+ var dest=AUTH.channel==='phone'?AUTH.identifier:AUTH.identifier;
+ return '<div style="text-align:center"><div style="font-size:2.6rem;line-height:1">📩</div>'
+ +'<h3 class="sora" style="font-size:1.3rem;margin-top:10px">OTP dalo</h3>'
+ +'<p class="mut small" style="line-height:1.65">6-digit code <b style="color:#fff">'+esc(dest)+'</b> par bheja gaya hai.<br>Code kisi ko mat batao — NEXORA team bhi kabhi nahi maangegi.</p></div>'
+ +'<form onsubmit="return authVerify(event)" novalidate style="margin-top:16px">'
+ +'<label style="text-align:center">6-digit OTP</label><div class="otp-row">'
+ +[0,1,2,3,4,5].map(function(i){return '<input class="otp-box" id="otp'+i+'" inputmode="numeric" autocomplete="'+(i===0?'one-time-code':'off')+'" maxlength="1" aria-label="OTP digit '+(i+1)+'" oninput="otpInput(this,'+i+')" onkeydown="otpKey(event,'+i+')" onpaste="otpPaste(event)'}).join('')
+ +'</div><div id="auStatus"></div>'
+ +'<button class="btn btn-p big-btn" type="submit" id="auBtn" style="margin-top:14px">✅ OTP Check Karke Login Karo</button></form>'
+ +'<div class="auth-links"><button id="resendBtn" onclick="authResend()">OTP dobara bhejo</button><button onclick="authBack()">← Number/Email badlo</button></div>';
+}
+function setAuthMode(mode){AUTH.mode=mode;if(AUTH.method==='verify')AUTH.method=AUTH.channel==='phone'?'phoneOtp':'emailOtp';renderAuth()}
+function setAuthMethod(m){keepAuthInputs();AUTH.method=m;if(AUTH.mode==='forgot')AUTH.mode='login';renderAuth()}
+function setAuthRole(r){keepAuthInputs();AUTH.role=r;renderAuth()}
+function keepAuthInputs(){
+ var n=document.getElementById('auName');if(n)AUTH.name=n.value.trim();
+ var e=document.getElementById('auEmail');if(e)AUTH.identifier=e.value.trim();
+ var p=document.getElementById('auPhone');if(p)AUTH.identifier=p.value.trim();
+}
+function togglePass(btn){var inp=document.getElementById('auPass');if(!inp)return;var show=inp.type==='password';inp.type=show?'text':'password';btn.textContent=show?'Chhupao':'Dikhao'}
+function authStatus(kind,html){
+ var s=document.getElementById('auStatus');if(!s)return;
+ s.innerHTML='<div class="auth-status show '+kind+'" role="status">'+html+'</div>';
+}
+function authBusy(busy,label){
+ var b=document.getElementById('auBtn');if(!b)return;
+ b.disabled=!!busy;if(label)b.textContent=label;
+}
+function setupPendingStatus(){
+ authStatus('bad','<b>OTP abhi live nahi hai.</b> Login system taiyaar hai, lekin live OTP ke liye NEXORA team ko Supabase connection complete karna hai — isliye abhi code nahi bheja gaya.'
+ +'<br><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent('Namaste NEXORA, mujhe login/account ke baare mein jaankari chahiye.')+'" target="_blank" rel="noopener">WhatsApp Par Madad Lo ↗</a>'
+ +' <button class="btn btn-g btn-sm" type="button" onclick="go(\'learn\')">Bina Login Seekho →</button>');
+}
+function friendlyAuthError(err){
+ var msg=String((err&&err.message)||err||'').toLowerCase();
+ if(msg.indexOf('invalid login credentials')>-1)return 'Email ya password galat hai. Dobara check karke try karo, ya "Password bhool gaye?" dabao.';
+ if(msg.indexOf('user already registered')>-1)return 'Is email se account pehle se hai. Login karo, ya password bhool gaye ho to reset karo.';
+ if(msg.indexOf('email not confirmed')>-1)return 'Pehle email confirm karo — tumhare email par confirmation link gaya hoga. Spam folder bhi check karo.';
+ if(msg.indexOf('token has expired')>-1||msg.indexOf('otp')>-1&&msg.indexOf('expired')>-1)return 'OTP expire ho gaya hai. "OTP dobara bhejo" dabao aur naya code dalo.';
+ if(msg.indexOf('invalid')>-1&&(msg.indexOf('token')>-1||msg.indexOf('otp')>-1))return 'OTP galat hai. Code dobara check karke dalo.';
+ if(msg.indexOf('rate limit')>-1||msg.indexOf('too many')>-1)return 'Bahut zyada try ho gaya. Kuch minute ruko, phir try karo.';
+ if(msg.indexOf('sms')>-1||msg.indexOf('phone')>-1&&msg.indexOf('provider')>-1)return 'Phone OTP abhi chalu nahi hai (SMS setup baki hai). Email OTP ya password se login karo.';
+ if(msg.indexOf('password')>-1&&msg.indexOf('6')>-1)return 'Password kam se kam 6 akshar ka rakho.';
+ if(msg.indexOf('failed to fetch')>-1||msg.indexOf('network')>-1)return 'Internet connection check karo aur dobara try karo.';
+ return 'Kuch gadbad ho gayi. Dobara try karo — dikkat rahe to WhatsApp par madad lo.';
+}
+function validEmail(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)}
+function authSubmit(e){
+ e.preventDefault();keepAuthInputs();
+ var signup=AUTH.mode==='signup';
+ if(signup&&AUTH.name.length<2){authStatus('bad','Apna naam likho — dashboard par wahi naam dikhega.');return false}
+ var client=authClient();
+ if(AUTH.method==='emailOtp'){
+  if(!validEmail(AUTH.identifier)){authStatus('bad','Sahi email likho — jaise name@example.com');return false}
+  AUTH.channel='email';
+  if(!client){setupPendingStatus();return false}
+  authBusy(true,'OTP bheja ja raha hai…');
+  client.auth.signInWithOtp({email:AUTH.identifier,options:{shouldCreateUser:true,data:{full_name:AUTH.name||undefined,role:AUTH.role}}})
+   .then(function(res){
+    if(res.error){authBusy(false,'📩 OTP Bhejo');authStatus('bad',friendlyAuthError(res.error));return}
+    AUTH.method='verify';renderAuth();startResendTimer();
+    authStatus('ok','✅ OTP tumhare email par bhej diya gaya hai. Inbox aur spam folder dono check karo.');
+   }).catch(function(err){authBusy(false,'📩 OTP Bhejo');authStatus('bad',friendlyAuthError(err))});
+  return false;
+ }
+ if(AUTH.method==='phoneOtp'){
+  var digits=AUTH.identifier.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
+  if(!/^[6-9]\d{9}$/.test(digits)){authStatus('bad','Sahi 10-digit mobile number dalo — jaise 98XXXXXXXX');return false}
+  AUTH.identifier='+91'+digits;AUTH.channel='phone';
+  if(!client){setupPendingStatus();return false}
+  authBusy(true,'OTP bheja ja raha hai…');
+  client.auth.signInWithOtp({phone:AUTH.identifier,options:{shouldCreateUser:true,data:{full_name:AUTH.name||undefined,role:AUTH.role}}})
+   .then(function(res){
+    if(res.error){authBusy(false,'📩 OTP Bhejo');authStatus('bad',friendlyAuthError(res.error));return}
+    AUTH.method='verify';renderAuth();startResendTimer();
+    authStatus('ok','✅ OTP tumhare mobile par SMS se bhej diya gaya hai.');
+   }).catch(function(err){authBusy(false,'📩 OTP Bhejo');authStatus('bad',friendlyAuthError(err))});
+  return false;
+ }
+ /* password */
+ var pass=(document.getElementById('auPass')||{}).value||'';
+ if(!validEmail(AUTH.identifier)){authStatus('bad','Sahi email likho — jaise name@example.com');return false}
+ if(pass.length<6){authStatus('bad','Password kam se kam 6 akshar ka rakho.');return false}
+ if(!client){setupPendingStatus();return false}
+ authBusy(true,signup?'Account ban raha hai…':'Login ho raha hai…');
+ var done=function(res){
+  if(res.error){authBusy(false,signup?'✍️ Account Banao':'🔑 Login Karo');authStatus('bad',friendlyAuthError(res.error));return}
+  if(signup&&res.data&&!res.data.session){
+   authBusy(false,'✍️ Account Banao');
+   authStatus('ok','✅ Account ban gaya! Tumhare email par confirmation link gaya hai — usse confirm karke phir login karo. Spam folder bhi check karo.');
+   return;
+  }
+  authSuccess();
+ };
+ if(signup){
+  client.auth.signUp({email:AUTH.identifier,password:pass,options:{data:{full_name:AUTH.name,role:AUTH.role}}})
+   .then(done).catch(function(err){authBusy(false,'✍️ Account Banao');authStatus('bad',friendlyAuthError(err))});
+ }else{
+  client.auth.signInWithPassword({email:AUTH.identifier,password:pass})
+   .then(done).catch(function(err){authBusy(false,'🔑 Login Karo');authStatus('bad',friendlyAuthError(err))});
+ }
+ return false;
+}
+function authForgot(e){
+ e.preventDefault();keepAuthInputs();
+ if(!validEmail(AUTH.identifier)){authStatus('bad','Sahi email likho — jaise name@example.com');return false}
+ var client=authClient();
+ if(!client){setupPendingStatus();return false}
+ authBusy(true,'Link bheja ja raha hai…');
+ client.auth.resetPasswordForEmail(AUTH.identifier) /* redirect Supabase Dashboard → URL Configuration (Site URL) se aayega */
+  .then(function(res){
+   authBusy(false,'Reset Link Bhejo →');
+   if(res.error){authStatus('bad',friendlyAuthError(res.error));return}
+   authStatus('ok','✅ Agar is email se account hai, to password badalne ka link bhej diya gaya hai. Inbox aur spam folder check karo.');
+  }).catch(function(err){authBusy(false,'Reset Link Bhejo →');authStatus('bad',friendlyAuthError(err))});
+ return false;
+}
+function otpCode(){var c='';for(var i=0;i<6;i++){var el=document.getElementById('otp'+i);c+=el?el.value:''}return c}
+function otpInput(el,i){
+ el.value=el.value.replace(/\D/g,'').slice(-1);
+ if(el.value&&i<5){var n=document.getElementById('otp'+(i+1));if(n)n.focus()}
+ if(otpCode().length===6)authVerify(null);
+}
+function otpKey(e,i){
+ if(e.key==='Backspace'&&!e.target.value&&i>0){var p=document.getElementById('otp'+(i-1));if(p){p.focus();p.value=''}}
+}
+function otpPaste(e){
+ e.preventDefault();
+ var text=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,6);
+ for(var i=0;i<6;i++){var el=document.getElementById('otp'+i);if(el)el.value=text[i]||''}
+ if(text.length===6)authVerify(null);
+}
+function authVerify(e){
+ if(e)e.preventDefault();
+ var code=otpCode();
+ if(code.length!==6){authStatus('bad','Poora 6-digit OTP dalo.');return false}
+ var client=authClient();
+ if(!client){setupPendingStatus();return false}
+ authBusy(true,'OTP check ho raha hai…');
+ var payload=AUTH.channel==='phone'
+  ?{phone:AUTH.identifier,token:code,type:'sms'}
+  :{email:AUTH.identifier,token:code,type:'email'};
+ client.auth.verifyOtp(payload).then(function(res){
+  if(res.error){authBusy(false,'✅ OTP Check Karke Login Karo');authStatus('bad',friendlyAuthError(res.error));return}
+  authSuccess();
+ }).catch(function(err){authBusy(false,'✅ OTP Check Karke Login Karo');authStatus('bad',friendlyAuthError(err))});
+ return false;
+}
+function authResend(){
+ var btn=document.getElementById('resendBtn');
+ if(btn&&btn.disabled)return;
+ var client=authClient();
+ if(!client){setupPendingStatus();return}
+ var payload=AUTH.channel==='phone'?{phone:AUTH.identifier}:{email:AUTH.identifier};
+ client.auth.signInWithOtp(payload).then(function(res){
+  if(res.error){authStatus('bad',friendlyAuthError(res.error));return}
+  authStatus('ok','✅ Naya OTP bhej diya gaya hai.');
+  startResendTimer();
+ }).catch(function(err){authStatus('bad',friendlyAuthError(err))});
+}
+function startResendTimer(){
+ var left=30;
+ if(AUTH.resendTimer)clearInterval(AUTH.resendTimer);
+ function tick(){
+  var btn=document.getElementById('resendBtn');
+  if(!btn){clearInterval(AUTH.resendTimer);return}
+  if(left<=0){btn.disabled=false;btn.textContent='OTP dobara bhejo';clearInterval(AUTH.resendTimer);return}
+  btn.disabled=true;btn.textContent='OTP dobara bhejo ('+left+'s)';left--;
+ }
+ tick();AUTH.resendTimer=setInterval(tick,1000);
+}
+function authBack(){AUTH.method=AUTH.channel==='phone'?'phoneOtp':'emailOtp';renderAuth()}
+function authSuccess(){
+ var client=authClient();
+ function finish(user){
+  AUTH.user=user||AUTH.user;AUTH.method='emailOtp';
+  updateHeaderAuth();
+  toast('Login ho gaya ✅ Swagat hai NEXORA mein!');
+  go('dashboard');
+ }
+ if(client){
+  client.auth.getSession().then(function(res){
+   finish(res.data&&res.data.session?res.data.session.user:null);
+  }).catch(function(){finish(null)});
+ }else finish(null);
+}
+function authLogout(){
+ var client=authClient();
+ function done(){
+  AUTH.user=null;updateHeaderAuth();
+  toast('Logout ho gaya. Phir milenge! 👋');
+  go('home');
+ }
+ if(client)client.auth.signOut().then(done).catch(done);
+ else done();
+}
+function updateHeaderAuth(){
+ var b=document.getElementById('loginBtn');if(!b)return;
+ if(AUTH.user){
+  var meta=AUTH.user.user_metadata||{};
+  var name=(meta.full_name||meta.name||'Dashboard').split(' ')[0];
+  b.textContent='👤 '+name;
+  b.setAttribute('onclick',"go('dashboard')");
+ }else{
+  b.textContent='Login / Signup';
+  b.setAttribute('onclick',"go('login')");
+ }
+}
+function initAuth(){
+ var client=authClient();
+ updateHeaderAuth();
+ if(!client)return;
+ client.auth.getSession().then(function(res){
+  AUTH.user=(res.data&&res.data.session)?res.data.session.user:null;
+  updateHeaderAuth();
+  if(current==='login'||current==='signup')renderAuth();
+  if(current==='dashboard')go('dashboard');
+ }).catch(function(){});
+ client.auth.onAuthStateChange(function(_event,session){
+  AUTH.user=session?session.user:null;
+  updateHeaderAuth();
+ });
+}
+/* ---- Dashboard: meri videos + payout + upload ---- */
+function loadMyVideos(){
+ var box=document.getElementById('myVideos');if(!box||!AUTH.user)return;
+ var client=authClient();
+ var payoutEl=document.getElementById('dashPayout');
+ if(!client){box.innerHTML='<p class="mut">Login connection complete hone par tumhari videos yahan dikhengi.</p>';if(payoutEl)payoutEl.textContent='—';return}
+ client.from('creator_videos').select('*').eq('user_id',AUTH.user.id).order('created_at',{ascending:false})
+  .then(function(res){
+   if(res.error){
+    box.innerHTML='<p class="mut">Abhi tumhari koi video yahan nahi dikh rahi. Neeche se pehli video submit karo — ya <button class="flink" style="display:inline;color:var(--cyan);padding:0;min-height:0" onclick="go(\'creator\')">Creator page</button> se WhatsApp par bhejo.</p>';
+    if(payoutEl)payoutEl.textContent='₹0';
+    return;
+   }
+   var rows=res.data||[];
+   var due=rows.reduce(function(sum,r){return sum+(Number(r.payout_due)||0)},0);
+   if(payoutEl)payoutEl.textContent='₹'+due.toLocaleString('en-IN');
+   var statusEl=document.getElementById('dashCreatorStatus');
+   if(statusEl&&rows.length){
+    var live=rows.filter(function(r){return r.status==='approved'||r.status==='live'}).length;
+    statusEl.textContent=live?('Creator — '+live+' video live hai'):'Creator — video review mein hai';
+   }
+   if(!rows.length){
+    box.innerHTML='<p class="mut">Abhi koi video submit nahi hui. Neeche form se apni pehli original educational video dalo 🎥</p>';
+    return;
+   }
+   var labels={pending:'⏳ Review mein hai',approved:'✅ Live hai',live:'✅ Live hai',rejected:'❌ Accept nahi hui'};
+   box.innerHTML=rows.map(function(r){
+    var vid=youtubeIdFrom(r.video_url||'');
+    return '<div class="myvid">'+(vid?'<img src="https://i.ytimg.com/vi/'+vid+'/hqdefault.jpg" alt="Video thumbnail: '+esc(r.title||'')+'" loading="lazy">':'')
+    +'<div style="flex:1;min-width:180px"><b>'+esc(r.title||'Video')+'</b>'
+    +'<p class="small mut" style="margin:3px 0">'+esc(r.category||'')+' • '+(labels[r.status]||esc(r.status||'pending'))+'</p>'
+    +'<p class="tiny">Views: '+(Number(r.views)||0).toLocaleString('en-IN')+' • Payout baki: ₹'+(Number(r.payout_due)||0).toLocaleString('en-IN')+'</p>'
+    +(r.video_url?'<a class="small" href="'+esc(r.video_url)+'" target="_blank" rel="noopener">YouTube par dekho ↗</a>':'')
+    +'</div></div>';
+   }).join('');
+  }).catch(function(){
+   box.innerHTML='<p class="mut">Videos load nahi hui. Page dobara kholo ya WhatsApp par madad lo.</p>';
+   if(payoutEl)payoutEl.textContent='—';
+  });
+}
+function submitMyVideo(e){
+ e.preventDefault();
+ var title=gv('mvTitle'),link=gv('mvLink'),cat=document.getElementById('mvCat').value;
+ var status=document.getElementById('mvStatus');
+ function show(kind,html){if(status)status.innerHTML='<div class="auth-status show '+kind+'">'+html+'</div>'}
+ var vid=youtubeIdFrom(link);
+ if(title.length<4){show('bad','Video ka title likho.');return false}
+ if(!vid){show('bad','Sahi YouTube video link dalo (youtube.com/watch, youtu.be ya shorts link).');return false}
+ if(!cat){show('bad','Category chuno.');return false}
+ if(!AUTH.user){show('bad','Pehle login karo, phir video tumhare account se judegi.');return false}
+ var meta=AUTH.user.user_metadata||{};
+ var name=meta.full_name||meta.name||'';
+ var waText='Namaste NEXORA, main Creator Program mein apni video submit karna chahta/chahti hoon.\n\nNaam: '+name+'\nTitle: '+title+'\nVideo: https://www.youtube.com/watch?v='+vid+'\nCategory: '+cat+'\n\nYe meri apni original educational video hai. Kripya review karke batayein.';
+ var waBtn='<br><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent(waText)+'" target="_blank" rel="noopener">WhatsApp Se Submission Bhejo ↗</a>';
+ var client=authClient();
+ if(!client){show('bad','<b>Video abhi account mein save nahi ho sakti</b> — login connection complete hona baki hai. Tab tak WhatsApp se bhej do:'+waBtn);return false}
+ var btn=document.getElementById('mvBtn');if(btn){btn.disabled=true;btn.textContent='Submit ho raha hai…'}
+ client.from('creator_videos').insert({user_id:AUTH.user.id,creator_name:name,title:title,video_url:'https://www.youtube.com/watch?v='+vid,category:cat,status:'pending'})
+  .then(function(res){
+   if(btn){btn.disabled=false;btn.textContent='🎥 Video Submit Karo (Free)'}
+   if(res.error){show('bad','Video save nahi hui. WhatsApp se bhej do, review wahi se hoga:'+waBtn);return}
+   show('ok','✅ <b>Video submit ho gayi!</b> Review ke baad woh NEXORA par lagegi. Status upar "Meri Videos" mein dikhega.');
+   document.getElementById('mvTitle').value='';document.getElementById('mvLink').value='';document.getElementById('mvCat').value='';
+   loadMyVideos();
+  }).catch(function(){
+   if(btn){btn.disabled=false;btn.textContent='🎥 Video Submit Karo (Free)'}
+   show('bad','Video save nahi hui. Internet check karo ya WhatsApp se bhej do:'+waBtn);
+  });
+ return false;
+}
+
+
 function savedLabel(k){if(k.indexOf('skill-')===0){var s=SKILLS.filter(function(x){return 'skill-'+x.id===k})[0];return s?'🎯 Skill: '+s.name:k}
  if(k.indexOf('res-')===0){var r=RESOURCES[+k.slice(4)];return r?'📚 Resource: '+r.t:k}
  if(k.indexOf('proj-')===0){var p=PROJECTS[+k.slice(5)];return p?'🎒 Project: '+p.t:k}
  if(k.indexOf('mkt-')===0){var m=MARKET.filter(function(x){return 'mkt-'+x.id===k})[0];return m?'🛒 Market: '+m.name:k}return k}
 
 /* init */
+initAuth();
 var startPage=(location.hash||'#home').slice(1);
 go(PAGES[startPage]?startPage:'home');
 </script>
