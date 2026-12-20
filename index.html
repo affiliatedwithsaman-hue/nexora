@@ -972,6 +972,27 @@ function sendContact(e){e.preventDefault();var name=gv('cName'),msg=gv('cMsg');
       create policy "apni video dalo" on public.creator_videos
         for insert with check (auth.uid() = user_id);
 
+   5. Login wale users owner panel me dikhne ke liye profiles
+      table banao. Login par (OTP / password / pehle se login
+      session) website khud syncMyProfile se profile save/update
+      karti hai — id, email, full_name, user_type, last_login_at:
+
+      create table public.profiles (
+        id uuid primary key references auth.users(id),
+        email text,
+        full_name text,
+        user_type text not null default 'student',
+        last_login_at timestamptz,
+        created_at timestamptz not null default now()
+      );
+      alter table public.profiles enable row level security;
+      create policy "apni profile dekho" on public.profiles
+        for select using (auth.uid() = id);
+      create policy "apni profile dalo" on public.profiles
+        for insert with check (auth.uid() = id);
+      create policy "apni profile badlo" on public.profiles
+        for update using (auth.uid() = id) with check (auth.uid() = id);
+
    Jab tak anon key nahi dali jati, page saaf batata hai ki
    login setup chal raha hai — koi jhootha "OTP bhej diya"
    ya "login ho gaya" nahi dikhaya jata.
@@ -984,7 +1005,7 @@ function authConfigured(){
  var k=String(SUPABASE_CONFIG.anonKey||'').trim();
  return k.length>30 && k.indexOf('YAHAN_')!==0 && (k.indexOf('eyJ')===0 || k.indexOf('sb_publishable_')===0);
 }
-var AUTH={user:null,client:null,method:'emailOtp',mode:'login',role:'student',identifier:'',name:'',next:'',resendTimer:null};
+var AUTH={user:null,client:null,method:'emailOtp',mode:'login',role:'student',identifier:'',name:'',next:'',resendTimer:null,profileSyncedFor:null};
 function authClient(){
  if(!authConfigured())return null;
  if(AUTH.client)return AUTH.client;
@@ -993,6 +1014,27 @@ function authClient(){
   return AUTH.client;
  }
  return null;
+}
+/* Login hote hi (ya pehle se login session milne par) profile Supabase ke
+   profiles table me save/update karo — taaki owner panel me har user dikhe.
+   Ek hi session me ek hi baar (flag), aur error aaye to chup-chaap ignore:
+   login ya page kabhi rukna nahi chahiye, user ko koi error nahi dikhta. */
+function syncMyProfile(user){
+ try{
+  if(!user||!user.id)return;
+  if(AUTH.profileSyncedFor===user.id)return;
+  var client=authClient();
+  if(!client)return;
+  AUTH.profileSyncedFor=user.id;
+  var meta=user.user_metadata||{};
+  client.from('profiles').upsert({
+   id:user.id,
+   email:user.email||null,
+   full_name:meta.full_name||meta.name||null,
+   user_type:meta.role||'student',
+   last_login_at:new Date().toISOString()
+  },{onConflict:'id'}).then(function(){},function(){});
+ }catch(e){/* chup-chaap ignore */}
 }
 function authPageHtml(mode){
  AUTH.mode=(mode==='signup')?'signup':'login';
@@ -1232,6 +1274,7 @@ function authSuccess(){
  var client=authClient();
  function finish(user){
   AUTH.user=user||AUTH.user;AUTH.method='emailOtp';
+  syncMyProfile(AUTH.user);
   updateHeaderAuth();
   toast('Login ho gaya ✅ Swagat hai NEXORA mein!');
   var dest=AUTH.next||'dashboard';AUTH.next='';go(dest);
@@ -1245,7 +1288,7 @@ function authSuccess(){
 function authLogout(){
  var client=authClient();
  function done(){
-  AUTH.user=null;AUTH.next='';updateHeaderAuth();
+  AUTH.user=null;AUTH.next='';AUTH.profileSyncedFor=null;updateHeaderAuth();
   toast('Logout ho gaya. Phir milenge! 👋');
   go('login');
  }
@@ -1283,11 +1326,13 @@ function initAuth(startPage){
  setTimeout(settle,3000); /* network slow ho to login page par atko mat */
  client.auth.getSession().then(function(res){
   AUTH.user=(res.data&&res.data.session)?res.data.session.user:null;
+  syncMyProfile(AUTH.user);
   updateHeaderAuth();settle();
  }).catch(function(){settle()});
  client.auth.onAuthStateChange(function(_event,session){
   var was=!!AUTH.user;
   AUTH.user=session?session.user:null;
+  if(AUTH.user)syncMyProfile(AUTH.user);
   updateHeaderAuth();
   if(AUTH.user&&!was&&(current==='login'||current==='signup')){
    var dest=AUTH.next||'dashboard';AUTH.next='';hideSplash();go(dest);
