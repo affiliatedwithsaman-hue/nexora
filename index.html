@@ -1060,8 +1060,7 @@ function renderAuth(){
   +'</div>';
  }
  if(!authConfigured()||!window.supabase){
-  html+='<div class="setup-note"><b>🔧 Login abhi setup ho raha hai.</b> Dono tareeke taiyaar hain — live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai, isliye abhi OTP nahi aayega. Login live hote hi poora NEXORA khul jayega.'
-  +'<div style="margin-top:10px"><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent('Namaste NEXORA, mujhe login/account ke baare mein jaankari chahiye.')+'" target="_blank" rel="noopener">WhatsApp Par Madad Lo ↗</a></div></div>';
+  html+='<div class="setup-note"><b>🔧 Login abhi setup ho raha hai.</b> Dono tareeke taiyaar hain — live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai, isliye abhi OTP nahi aayega. Login live hote hi poora NEXORA khul jayega.</div>';
  }
  html+='</div>';
  box.innerHTML=html;
@@ -1097,9 +1096,7 @@ function authBusy(busy,label){
  b.disabled=!!busy;if(label)b.textContent=label;
 }
 function setupPendingStatus(){
- authStatus('bad','<b>OTP abhi live nahi hai.</b> Login system taiyaar hai, lekin live OTP ke liye NEXORA team ko Supabase connection complete karna hai — isliye abhi code nahi bheja gaya.'
- +'<br><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent('Namaste NEXORA, mujhe login/account ke baare mein jaankari chahiye.')+'" target="_blank" rel="noopener">WhatsApp Par Madad Lo ↗</a>'
-);
+ authStatus('bad','<b>OTP abhi live nahi hai.</b> Login system taiyaar hai, lekin live OTP ke liye NEXORA team ko Supabase connection complete karna hai — isliye abhi code nahi bheja gaya.');
 }
 function friendlyAuthError(err){
  var msg=String((err&&err.message)||err||'').toLowerCase();
@@ -1111,7 +1108,7 @@ function friendlyAuthError(err){
  if(msg.indexOf('rate limit')>-1||msg.indexOf('too many')>-1)return 'Bahut zyada try ho gaya. Kuch minute ruko, phir try karo.';
  if(msg.indexOf('password')>-1&&msg.indexOf('6')>-1)return 'Password kam se kam 6 akshar ka rakho.';
  if(msg.indexOf('failed to fetch')>-1||msg.indexOf('network')>-1)return 'Internet connection check karo aur dobara try karo.';
- return 'Kuch gadbad ho gayi. Dobara try karo — dikkat rahe to WhatsApp par madad lo.';
+ return 'Kuch gadbad ho gayi. Thodi der baad dobara try karo.';
 }
 function validEmail(v){return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)}
 function authSubmit(e){
