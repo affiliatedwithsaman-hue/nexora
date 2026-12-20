@@ -220,8 +220,8 @@ footer a:hover,footer button.flink:hover{color:#fff}
 .auth-input{padding:16px;font-size:1.05rem;border-radius:15px;min-height:56px}
 .phone-row{display:flex;gap:9px}
 .phone-row .cc{flex:none;display:grid;place-items:center;background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:15px;padding:0 16px;font-weight:800;font-size:1.05rem;min-height:56px}
-.otp-row{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;margin:8px 0 4px}
-.otp-box{text-align:center;font-family:Sora;font-size:1.55rem;font-weight:800;padding:14px 2px;border-radius:15px;min-height:64px}
+.otp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0 4px}
+.otp-box{width:100%;min-width:0;text-align:center;font-family:Sora;font-size:1.5rem;font-weight:800;padding:14px 0;border-radius:14px;min-height:64px}
 .pass-wrap{position:relative}
 .pass-wrap input{padding-right:86px}
 .pass-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);background:var(--card2);border:1px solid var(--line);color:#fff;border-radius:11px;padding:8px 12px;font-weight:700;font-size:.85rem;min-height:40px}
@@ -241,7 +241,7 @@ footer a:hover,footer button.flink:hover{color:#fff}
 .kv span{color:var(--dim);font-size:.9rem}.kv b{text-align:right;word-break:break-word}
 .myvid{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
 .myvid img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:11px;flex:none;background:#0f0f0f}
-@media(max-width:520px){.method-grid{gap:7px}.method-btn{font-size:.8rem;padding:13px 3px;min-height:86px}.otp-row{gap:6px}.otp-box{font-size:1.3rem;min-height:58px}.auth-card{padding:22px 16px}.myvid img{width:92px}}
+@media(max-width:520px){.method-grid{gap:7px}.method-btn{font-size:.8rem;padding:13px 3px;min-height:86px}.otp-row{gap:5px}.otp-box{font-size:1.25rem;min-height:58px;padding:12px 0;border-radius:12px}.auth-card{padding:22px 16px}.myvid img{width:92px}}
 
 /* ===== LOGIN GATE — pehle login, phir sab modules ===== */
 body.locked{padding-bottom:0}
@@ -1085,7 +1085,7 @@ function authVerifyHtml(){
  +'<p class="mut small" style="line-height:1.65">6-digit code <b style="color:#fff">'+esc(dest)+'</b> par bheja gaya hai.<br>Code kisi ko mat batao — NEXORA team bhi kabhi nahi maangegi.</p></div>'
  +'<form onsubmit="return authVerify(event)" novalidate style="margin-top:16px">'
  +'<label style="text-align:center">6-digit OTP</label><div class="otp-row">'
- +[0,1,2,3,4,5].map(function(i){return '<input class="otp-box" id="otp'+i+'" inputmode="numeric" autocomplete="'+(i===0?'one-time-code':'off')+'" maxlength="1" aria-label="OTP digit '+(i+1)+'" oninput="otpInput(this,'+i+')" onkeydown="otpKey(event,'+i+')" onpaste="otpPaste(event)'}).join('')
+ +[0,1,2,3,4,5].map(function(i){return '<input class="otp-box" id="otp'+i+'" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="'+(i===0?'one-time-code':'off')+'" maxlength="1" aria-label="OTP digit '+(i+1)+'" oninput="otpInput(this,'+i+')" onkeydown="otpKey(event,'+i+')" onpaste="otpPaste(event)" onfocus="this.select()">'}).join('')
  +'</div><div id="auStatus"></div>'
  +'<button class="btn btn-p big-btn" type="submit" id="auBtn" style="margin-top:14px">✅ OTP Check Karke Login Karo</button></form>'
  +'<div class="auth-links"><button id="resendBtn" onclick="authResend()">OTP dobara bhejo</button><button onclick="authBack()">← Number/Email badlo</button></div>';
@@ -1198,7 +1198,14 @@ function authForgot(e){
 }
 function otpCode(){var c='';for(var i=0;i<6;i++){var el=document.getElementById('otp'+i);c+=el?el.value:''}return c}
 function otpInput(el,i){
- el.value=el.value.replace(/\D/g,'').slice(-1);
+ var v=el.value.replace(/\D/g,'');
+ if(v.length>1){ /* paste ya autofill se poora code ek box me aa gaya — sab boxes me baant do */
+  for(var j=0;j<6;j++){var b=document.getElementById('otp'+j);if(b)b.value=v[j]||''}
+  var f=document.getElementById('otp'+Math.min(v.length,5));if(f)f.focus();
+  if(otpCode().length===6)authVerify(null);
+  return;
+ }
+ el.value=v;
  if(el.value&&i<5){var n=document.getElementById('otp'+(i+1));if(n)n.focus()}
  if(otpCode().length===6)authVerify(null);
 }
