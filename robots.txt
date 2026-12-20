@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://affiliatedwithsaman-hue.github.io/nexora/sitemap.xml
