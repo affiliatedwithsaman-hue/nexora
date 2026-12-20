@@ -271,7 +271,8 @@ body.locked .langbtn{margin-left:auto}
 <div class="fgrid">
 <div><a class="logo" href="#home" onclick="go('home');return false"><svg class="logo-mark" viewBox="0 0 48 48" role="img" aria-label="NEXORA logo"><defs><linearGradient id="nxg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="rgba(37,99,235,.14)" stroke="url(#nxg2)" stroke-width="2"/><path d="M14 34V14l20 20V14" fill="none" stroke="url(#nxg2)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>NEXORA</b><span>Empowering Every Potential.</span></span></a>
 <p class="mut" style="line-height:1.65;max-width:340px">Ek hi digital ecosystem — skills seekho, opportunities dhundho, career banao aur technology ke saath grow karo. Hindi + English mein.</p>
-<p class="small mut">NEXORA kabhi job ya income ki guarantee nahi deta, aur apply karne ke liye kabhi paisa nahi maangta.</p></div>
+<p class="small mut">NEXORA kabhi job ya income ki guarantee nahi deta, aur apply karne ke liye kabhi paisa nahi maangta.</p>
+<p class="small mut">Support: <a href="mailto:affiliatedwithsaman@gmail.com" style="display:inline;padding:0;min-height:0;color:var(--cyan)">affiliatedwithsaman@gmail.com</a></p></div>
 <div><h4>Modules</h4><button class="flink" onclick="go('learn')">NEXORA Learn</button><button class="flink" onclick="go('projects')">NEXORA Projects</button><button class="flink" onclick="go('career')">NEXORA Career</button><button class="flink" onclick="go('opportunities')">NEXORA Opportunities</button><button class="flink" onclick="go('assistant')">NEXORA AI</button><button class="flink" onclick="go('market')">NEXORA Market</button></div>
 <div><h4>Explore</h4><button class="flink" onclick="go('explore')">Explore Sab Kuch</button><button class="flink" onclick="go('resources')">Learning Resources</button><button class="flink" onclick="go('resume')">Resume Builder</button><button class="flink" onclick="go('interview')">Interview Preparation</button><button class="flink" onclick="go('creator')">🎥 Creator Bano — Apni Video Dalo</button></div>
 <div><h4>NEXORA</h4><button class="flink" onclick="go('about')">About NEXORA</button><button class="flink" onclick="go('contact')">Contact</button><button class="flink" onclick="go('privacy')">Privacy Policy</button><button class="flink" onclick="go('terms')">Terms of Use</button><button class="flink" onclick="go('login')">Login</button><button class="flink" onclick="go('signup')">Signup</button><button class="flink" onclick="go('dashboard')">User Dashboard</button></div>
@@ -356,10 +357,11 @@ var MODULES=[
 var MARKET=[
 {id:'ebook500',cat:'Ebooks',icon:'📘',name:'NEXORA – 500+ AI Prompts Collection',desc:'510 ready-to-use Hinglish prompts, 15 categories mein — ChatGPT, Reels, YouTube, freelancing aur business ke liye. Copy karo, paste karo, result pao.',price:19,mrp:499,coverT:'500+ AI Prompts Collection',coverS:'510 Hinglish prompts · 15 categories',buy:'https://rzp.io/rzp/zvqxAsCf',tags:['510 prompts','Hinglish','Digital ebook']},
 {id:'ebookvideo',cat:'Ebooks',icon:'🎬',name:'NEXORA – AI Video & Reels Prompts',desc:'AI video banane ke 330 prompts, 15 categories mein — reels ideas, script, scene prompts, hooks aur captions. Phone se professional-looking AI videos.',price:99,mrp:499,coverT:'AI Video & Reels Prompts',coverS:'330 prompts · 15 categories',buy:'https://razorpay.me/@myfathershops7364?amount=CVDUr6Uxp2FOGZGwAHntNg%3D%3D',tags:['330 prompts','Reels + Video','Digital ebook']},
-{id:'webservice',cat:'Business Services',icon:'🌐',name:'Business Website Design',desc:'Cafe, salon, shop ya classes ke liye premium mobile-friendly website — menu/services, photos, Google location aur WhatsApp order button ke saath. NEXORA Web Studio dwara.',price:4499,mrp:0,priceNote:'se shuru',wa:'Namaste NEXORA, mujhe apne business ke liye website banwani hai. Details bataiye.',tags:['Mobile-first','WhatsApp button','50% advance']},
-{id:'bizapp',cat:'Business Services',icon:'📱',name:'NEXORA Business App',desc:'Chhoti dukaan ke liye ek app — website, hisaab-udhar-stock, payment, customer list aur AI madad, simple Hinglish mein. WhatsApp par baat karo, app dekho aur apni dukaan ke hisaab se shuruaat karo.',price:0,mrp:0,priceNote:'WhatsApp par jaankari lo',wa:'Namaste NEXORA, mujhe NEXORA Business app ke baare mein jaankari chahiye aur app dekhna hai.',tags:['Hisaab-kitaab','Hinglish','Small business ke liye']},
+{id:'webservice',cat:'Business Services',icon:'🌐',name:'Business Website Design',desc:'Cafe, salon, shop ya classes ke liye premium mobile-friendly website — menu/services, photos, Google location aur WhatsApp order button ke saath. NEXORA Web Studio dwara.',price:4499,mrp:0,priceNote:'se shuru',mailSubj:'NEXORA — Business Website Enquiry',mailBody:'Namaste NEXORA, mujhe apne business ke liye website banwani hai. Details bataiye.',tags:['Mobile-first','WhatsApp button','50% advance']},
+{id:'bizapp',cat:'Business Services',icon:'📱',name:'NEXORA Business App',desc:'Chhoti dukaan ke liye ek app — website, hisaab-udhar-stock, payment, customer list aur AI madad, simple Hinglish mein. Email par baat karo, app ki jaankari lo aur apni dukaan ke hisaab se shuruaat karo.',price:0,mrp:0,priceNote:'Email par jaankari lo',mailSubj:'NEXORA Business App — Jaankari Chahiye',mailBody:'Namaste NEXORA, mujhe NEXORA Business app ke baare mein jaankari chahiye aur app dekhna hai.',tags:['Hisaab-kitaab','Hinglish','Small business ke liye']},
 {id:'freeguides',cat:'Educational Resources',icon:'🎓',name:'Free Learning Guides & Checklists',desc:'Prompt writing, reel editing checklist, poster design basics aur 7-day content calendar — NEXORA Learn ke original free resources.',price:0,mrp:0,priceNote:'Bilkul FREE',goPage:'resources',tags:['Free','Hindi + English','Beginner friendly']},
 {id:'resumetool',cat:'Productivity Tools',icon:'📄',name:'Resume Builder Tool',desc:'Details bharo, resume saath-saath banta dekho, phir download ya copy karo. Data sirf tumhare page par rehta hai — kahin save nahi hota.',price:0,mrp:0,priceNote:'Bilkul FREE',goPage:'resume',tags:['Free','Live banta hai','Download']}];
+var SUPPORT_EMAIL='affiliatedwithsaman@gmail.com';
 var STORE_URL='https://muse.ai/s/nexora-store-qv7mklmexag8/6I2DONlRZ_ZLKmg0sgXZ0J1tPjpDaLrUaai5XjbvSzU';
 
 /* ============ YOUTUBE VIDEO LESSONS (external resources, Hindi) ============ */
@@ -438,7 +440,7 @@ function marketCard(m){var priceHtml='';
  else priceHtml='<div class="price-row"><span class="price" style="font-size:1.25rem;color:#6ee7b7">'+(m.priceNote||'FREE')+'</span></div>';
  var cta='';
  if(m.buy)cta='<a class="btn btn-p btn-sm" href="'+m.buy+'" target="_blank" rel="noopener">Abhi Kharido — ₹'+m.price+' ↗</a>';
- else if(m.wa)cta='<a class="btn btn-p btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent(m.wa)+'" target="_blank" rel="noopener">WhatsApp Par Baat Karo ↗</a>';
+ else if(m.mailBody)cta='<a class="btn btn-p btn-sm" href="mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent(m.mailSubj||'NEXORA Enquiry')+'&body='+encodeURIComponent(m.mailBody)+'">Email Par Baat Karo ↗</a>';
  else if(m.goPage)cta='<button class="btn btn-p btn-sm" onclick="go(\''+m.goPage+'\')">Free Mein Kholo →</button>';
  return '<article class="card">'+(m.coverT?'<div class="cover-css"><span class="tag cy" style="align-self:flex-start">NEXORA EBOOK</span><div><div class="ct">'+m.coverT+'</div><div class="cs">'+m.coverS+'</div></div></div>':'<div class="icon">'+m.icon+'</div>')
  +'<div class="tags"><span class="tag">'+m.cat+'</span></div><h3>'+m.name+'</h3><p>'+m.desc+'</p><div class="tags">'+m.tags.map(function(x){return '<span class="tag cy">'+x+'</span>'}).join('')+'</div>'+priceHtml
@@ -526,7 +528,7 @@ return `<section class="blk"><span class="eyebrow">NEXORA Market</span><h2>Digit
 <div class="filters" id="mktChips">${cats.map(function(c,i){return '<button class="chip'+(i===0?' on':'')+'" onclick="marketCat(this,\''+c+'\')">'+c+'</button>'}).join('')}</div>
 <div class="grid c3" id="mktGrid">${MARKET.map(marketCard).join('')}</div>
 <p class="mut hidden" id="mktNone" style="margin-top:18px">Is search mein kuch nahi mila. Category badal kar dekho.</p>
-<div class="notice cy" style="margin-top:24px"><b>NEXORA Store:</b> Ebooks ka poora store yahan hai — <a href="${STORE_URL}" target="_blank" rel="noopener">store kholo ↗</a>. Payment ke baad ebook tumhare email par bheja jata hai. Koi dikkat ho to WhatsApp par message karo.</div>
+<div class="notice cy" style="margin-top:24px"><b>NEXORA Store:</b> Ebooks ka poora store yahan hai — <a href="${STORE_URL}" target="_blank" rel="noopener">store kholo ↗</a>. Payment ke baad ebook tumhare email par bheja jata hai. Koi dikkat ho to <a href="mailto:${SUPPORT_EMAIL}">${SUPPORT_EMAIL}</a> par email karo.</div>
 </section>`};
 
 PAGES.signup=function(){return authPageHtml('signup')};
@@ -607,7 +609,7 @@ PAGES.opportunities=function(){return `<section class="blk"><span class="eyebrow
 
 PAGES.assistant=function(){return `<section class="blk"><span class="eyebrow">NEXORA AI Assistant</span><h2>Seekho, career banao — <span class="grad">AI se poochho</span></h2>
 <p class="lead">Learning assistant, career guidance, resume suggestions aur project recommendations — ek hi chat mein.</p>
-<div class="notice cy"><b>NEXORA Guidance:</b> Ye assistant NEXORA ki built-in guidance se jawab deta hai — skill roadmaps, resume, interview aur project topics par. Yahan password, OTP ya personal documents kabhi mat likho. Zyada personal guidance chahiye to <a href="https://wa.me/919712545922?text=Namaste%20NEXORA%2C%20mujhe%20career%20guidance%20chahiye." target="_blank" rel="noopener">WhatsApp par baat karo ↗</a></div>
+<div class="notice cy"><b>NEXORA Guidance:</b> Ye assistant NEXORA ki built-in guidance se jawab deta hai — skill roadmaps, resume, interview aur project topics par. Yahan password, OTP ya personal documents kabhi mat likho. Zyada personal guidance chahiye to <a href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('NEXORA — Career Guidance Chahiye')}">email par baat karo ↗</a></div>
 <div class="panel">
 <div class="filters" style="margin-top:0">
 <button class="chip" onclick="askBot('video editing roadmap')">🎬 Video Editing Roadmap</button>
@@ -645,8 +647,8 @@ PAGES.about=function(){return `<section class="blk"><span class="eyebrow">About 
 
 PAGES.creator=function(){return `<section class="blk"><span class="eyebrow">🎥 NEXORA Creator Program</span><h2>Creator Bano — <span class="grad">Apni Video Dalo</span></h2>
 <p class="lead">Tum YouTube par educational videos banate ho? Apni video NEXORA par lagao. Students yahan seekhenge, tumhare channel ko naye viewers milenge, aur <b style="color:#fff">views ke hisaab se payment</b> ka mauka bhi milega. Creator ka fayda, NEXORA website/app ka promotion — dono ka saath.</p>
-<div class="notice cy"><b>Account se submit karo:</b> <button class="flink" style="display:inline;color:var(--cyan);padding:0;min-height:0" onclick="go('dashboard')">Dashboard</button> se video submit karne par woh tumhare account se jud jayegi aur status + payout wahi dikhega. Neeche wala form WhatsApp se bhi bhej sakte ho.</div>
-<div class="notice cy"><b>Submit kaise hoga:</b> Form bharo — tumhari details taiyaar ho jayengi, phir ek tap mein WhatsApp se seedha NEXORA team ko bhej do. Review ka jawab tumhare diye contact par aayega. <b>Submit karne ki koi fees nahi hai.</b></div>
+<div class="notice cy"><b>Account se submit karo:</b> <button class="flink" style="display:inline;color:var(--cyan);padding:0;min-height:0" onclick="go('dashboard')">Dashboard</button> se video submit karne par woh tumhare account se jud jayegi aur status + payout wahi dikhega. Neeche wala form email se bhi bhej sakte ho.</div>
+<div class="notice cy"><b>Submit kaise hoga:</b> Form bharo — tumhari details taiyaar ho jayengi, phir ek tap mein email se seedha NEXORA team ko bhej do. Review ka jawab tumhare diye contact par aayega. <b>Submit karne ki koi fees nahi hai.</b></div>
 
 <h3 class="sora" style="font-size:1.35rem;margin:28px 0 4px">Kaise kaam karega?</h3>
 <div class="steps">
@@ -677,7 +679,7 @@ PAGES.creator=function(){return `<section class="blk"><span class="eyebrow">🎥
 <div class="field"><label>Channel Ka Naam</label><input id="crChannel" placeholder="Jaise: Aarav Tech Hindi"></div>
 <div class="field"><label>YouTube Video Link *</label><input id="crLink" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"><p class="err" id="eCrLink">Sahi YouTube video link dalo (youtube.com/watch, youtu.be ya shorts link).</p></div>
 <div class="field"><label>Video Category *</label><select id="crCat"><option value="">Category chuno…</option>${SKILLS.map(function(x){return '<option>'+x.name+'</option>'}).join('')}<option>Career / Resume</option><option>Other Educational</option></select><p class="err" id="eCrCat">Category chunna zaroori hai.</p></div>
-<div class="field"><label>WhatsApp Number ya Email *</label><input id="crContact" placeholder="Jaise: 98XXXXXXXX ya name@example.com" autocomplete="email"><p class="err" id="eCrContact">Sahi WhatsApp number (10 digit) ya sahi email likho — review ka jawab yahi aayega.</p></div>
+<div class="field"><label>Email ya Mobile Number *</label><input id="crContact" placeholder="Jaise: 98XXXXXXXX ya name@example.com" autocomplete="email"><p class="err" id="eCrContact">Sahi email ya 10-digit mobile number likho — review ka jawab yahi aayega.</p></div>
 <button type="button" class="check" id="crDeclare" onclick="toggleDeclare(this)"><span class="box"></span><span><b style="color:#fff">Ye meri apni original educational video hai.</b> Dusro ka content copy nahi hai, aur NEXORA isse review karke website/app par laga sakta hai. *</span></button>
 <p class="err" id="eCrDeclare">Aage badhne ke liye ye confirm karna zaroori hai.</p>
 <button class="btn btn-p" type="submit" style="width:100%;margin-top:8px">🎥 Video Submit Karo (Free)</button>
@@ -702,17 +704,17 @@ PAGES.creator=function(){return `<section class="blk"><span class="eyebrow">🎥
 </section>`};
 
 PAGES.contact=function(){return `<section class="blk"><span class="eyebrow">Contact</span><h2>Baat <span class="grad">karte hain</span></h2>
-<p class="lead">Sawal, suggestion ya koi galat listing dikhi? Message likho — WhatsApp par bhejne ke liye ready ho jayega.</p>
+<p class="lead">Sawal, suggestion ya koi galat listing dikhi? Message likho — email par bhejne ke liye ready ho jayega. Support email: <a href="mailto:${SUPPORT_EMAIL}" style="color:var(--cyan)">${SUPPORT_EMAIL}</a></p>
 <div class="two" style="margin-top:20px">
 <div class="panel"><form onsubmit="return sendContact(event)" novalidate>
 <div class="field"><label>Tumhara Naam *</label><input id="cName" placeholder="Naam likho"><p class="err" id="eName">Naam likhna zaroori hai.</p></div>
 <div class="field"><label>Topic</label><select id="cTopic"><option>General Sawal</option><option>Skill / Course Suggestion</option><option>Galat / Fraud Listing Report</option><option>Opportunity Submit Karna Hai</option><option>Business / Partnership</option></select></div>
 <div class="field"><label>Message *</label><textarea id="cMsg" rows="4" placeholder="Apna message likho…"></textarea><p class="err" id="eMsg">Message likhna zaroori hai (kam se kam 10 akshar).</p></div>
-<button class="btn btn-p" type="submit">WhatsApp Par Bhejo →</button>
+<button class="btn btn-p" type="submit">Email Par Bhejo →</button>
 <p class="tiny" style="margin-top:12px">Password, OTP, bank ya Aadhaar detail yahan kabhi mat likho — NEXORA team ye chat mein kabhi nahi maangti.</p>
 </form></div>
 <div>
-<div class="card"><div class="icon">💬</div><h3>WhatsApp</h3><p>Business WhatsApp par seedha message karo.</p><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text=Namaste%20NEXORA%2C%20mujhe%20career%20platform%20ke%20baare%20mein%20jaankari%20chahiye." target="_blank" rel="noopener" style="margin-top:10px">WhatsApp Kholo ↗</a></div>
+<div class="card"><div class="icon">📧</div><h3>Email Support</h3><p>Koi bhi sawal ho to seedha email karo:<br><b style="color:#fff">${SUPPORT_EMAIL}</b></p><a class="btn btn-g btn-sm" href="mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('NEXORA — Support')}" style="margin-top:10px">Email Karo ↗</a></div>
 <div class="card" style="margin-top:16px"><div class="icon">📍</div><h3>Based in India</h3><p>NEXORA India ke students aur young learners ke liye banaya gaya hai — Hindi + English mein.</p></div>
 <div class="card" style="margin-top:16px"><div class="icon">🛡️</div><h3>Fraud Report</h3><p>Koi NEXORA ke naam par paisa maange to turant yahan report karo. Apply karna hamesha free hai.</p></div>
 </div></div></section>`};
@@ -738,7 +740,7 @@ PAGES.dashboard=function(){
    +'<div><span>Creator Status</span><b id="dashCreatorStatus">'+(meta.role==='creator'?'Creator — video review ke baad publish hoga':'Student — creator banna hai to video submit karo')+'</b></div>'
    +'<div><span>Payout Baki</span><b id="dashPayout">Check ho raha hai…</b></div>'
    +'</div><p class="tiny" style="margin-top:12px">Payout views aur quality ke hisaab se hota hai. Terms approval ke time tay hote hain — koi fixed ya guaranteed rakam ka vaada nahi hai.</p>'
-   +'<div class="row" style="margin-top:12px"><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent('Namaste NEXORA, main '+name+'. Mujhe apne account/payout ke baare mein jaankari chahiye.')+'" target="_blank" rel="noopener">WhatsApp Par Baat Karo ↗</a><button class="btn btn-g btn-sm" onclick="authLogout()">Logout Karo</button></div></div>';
+   +'<div class="row" style="margin-top:12px"><a class="btn btn-g btn-sm" href="mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('NEXORA — Account / Payout Jaankari')+'&body='+encodeURIComponent('Namaste NEXORA, main '+name+'. Mujhe apne account/payout ke baare mein jaankari chahiye.')+'">Email Par Baat Karo ↗</a><button class="btn btn-g btn-sm" onclick="authLogout()">Logout Karo</button></div></div>';
   creatorCard='<div class="panel" style="margin-top:20px"><h3>🎥 Meri Videos</h3><div id="myVideos"><p class="mut">Tumhari videos load ho rahi hain…</p></div>'
    +'<h3 style="margin-top:26px">📤 Nayi Video Submit Karo</h3>'
    +'<p class="small mut">Video tumhare account se jud jayegi. Sirf apni original educational video dalo — review ke baad hi website par lagegi. Submit karna bilkul free hai.</p>'
@@ -752,7 +754,7 @@ PAGES.dashboard=function(){
   head='<span class="eyebrow">Mera Dashboard</span><h2>Namaste, <span class="grad">Learner</span> 👋</h2>'
    +'<p class="lead">Login karne par yahan tumhara naam, tumhari videos, creator status aur payout baki dikhega. NEXORA ke saare modules login ke baad hi khulte hain.</p>'
    +'<div class="cta-row"><button class="btn btn-p" onclick="go(\'login\')">🔑 Login Karo</button><button class="btn btn-g" onclick="go(\'signup\')">✍️ Naya Account Banao</button></div>'
-   +(authConfigured()?'':'<div class="setup-note" style="max-width:720px"><b>🔧 Login setup chal raha hai:</b> Email OTP aur password — dono ka poora system taiyaar hai. Live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai. Login live hote hi poora NEXORA khul jayega; tab tak creator video WhatsApp se submit ho sakti hai.</div>');
+   +(authConfigured()?'':'<div class="setup-note" style="max-width:720px"><b>🔧 Login setup chal raha hai:</b> Email OTP aur password — dono ka poora system taiyaar hai. Live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai. Login live hote hi poora NEXORA khul jayega; tab tak creator video email se submit ho sakti hai.</div>');
   accountCard='<div class="panel"><h3>🎥 Creator Bano</h3><p class="mut">Apni original educational video submit karo — review ke baad woh NEXORA par lagegi, channel ke naam ke saath, aur views ke hisaab se payment ka mauka milega.</p><div class="row" style="margin-top:12px"><button class="btn btn-p btn-sm" onclick="go(\'creator\')">Video Submit Karo →</button><button class="btn btn-g btn-sm" onclick="go(\'login\')">Login Karo</button></div></div>';
   creatorCard='';
  }
@@ -916,23 +918,23 @@ function submitCreator(e){e.preventDefault();
  ok=show('eCrDeclare',creatorDeclared)&&ok;
  if(!ok){toast('Form mein kuch adhura hai — laal message dekho.');return false}
  var summary='Namaste NEXORA, main Creator Program mein apni video submit karna chahta/chahti hoon.\n\nNaam: '+name+(channel?'\nChannel: '+channel:'')+'\nVideo: https://www.youtube.com/watch?v='+vid+'\nCategory: '+cat+'\nContact: '+contact+'\n\nYe meri apni original educational video hai. Kripya review karke batayein.';
- var wa='https://wa.me/919712545922?text='+encodeURIComponent(summary);
- document.getElementById('crResult').innerHTML='<div class="notice gr" style="margin-top:18px"><b>✅ Submission taiyaar hai!</b><br>Neeche WhatsApp button dabao — tumhari details wahan ready milengi, bas Send dabana hai. Review ke baad NEXORA team tumse baat karegi.</div>'
+ var mail='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('NEXORA Creator Program — Video Submission')+'&body='+encodeURIComponent(summary);
+ document.getElementById('crResult').innerHTML='<div class="notice gr" style="margin-top:18px"><b>✅ Submission taiyaar hai!</b><br>Neeche Email button dabao — tumhari details email mein ready milengi, bas Send dabana hai. Review ke baad NEXORA team tumse baat karegi.</div>'
  +'<div class="vid-thumb" style="border-radius:14px"><iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?rel=0" title="Tumhari submitted video" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
  +'<ul class="tight small" style="margin-top:14px"><li><b>Naam:</b> '+esc(name)+(channel?' • <b>Channel:</b> '+esc(channel):'')+'</li><li><b>Category:</b> '+esc(cat)+'</li><li><b>Contact:</b> '+esc(contact)+'</li><li><b>Video:</b> youtube.com/watch?v='+vid+'</li></ul>'
- +'<div class="row" style="margin-top:14px"><a class="btn btn-p btn-sm" href="'+wa+'" target="_blank" rel="noopener">WhatsApp Par Submission Bhejo ↗</a><button class="btn btn-g btn-sm" type="button" onclick="copyCreatorSummary()">Details Copy Karo</button></div>'
+ +'<div class="row" style="margin-top:14px"><a class="btn btn-p btn-sm" href="'+mail+'">Email Par Submission Bhejo ↗</a><button class="btn btn-g btn-sm" type="button" onclick="copyCreatorSummary()">Details Copy Karo</button></div>'
  +'<p class="tiny" style="margin-top:10px">Review ke baad NEXORA tumse isi contact par baat karega. Payment ke terms approval ke time tay honge.</p>';
  window._creatorSummary=summary;
- toast('Submission taiyaar hai 🎥 WhatsApp se bhej do!');
+ toast('Submission taiyaar hai 🎥 Email se bhej do!');
  document.getElementById('crResult').scrollIntoView({behavior:'smooth',block:'nearest'});
  return false}
-function copyCreatorSummary(){if(navigator.clipboard&&window._creatorSummary){navigator.clipboard.writeText(window._creatorSummary).then(function(){toast('Details copy ho gayi ✅')},function(){toast('Copy nahi hua — WhatsApp button use karo.')})}else toast('Copy supported nahi — WhatsApp button use karo.')}
+function copyCreatorSummary(){if(navigator.clipboard&&window._creatorSummary){navigator.clipboard.writeText(window._creatorSummary).then(function(){toast('Details copy ho gayi ✅')},function(){toast('Copy nahi hua — Email button use karo.')})}else toast('Copy supported nahi — Email button use karo.')}
 function sendContact(e){e.preventDefault();var name=gv('cName'),msg=gv('cMsg');
  document.getElementById('eName').style.display=name?'none':'block';
  document.getElementById('eMsg').style.display=msg.length>=10?'none':'block';
  if(!name||msg.length<10){toast('Form mein kuch adhura hai — laal message dekho.');return false}
  var text='Namaste NEXORA, main '+name+'.\nTopic: '+document.getElementById('cTopic').value+'\n\n'+msg;
- window.open('https://wa.me/919712545922?text='+encodeURIComponent(text),'_blank');toast('WhatsApp khul raha hai — wahan Send dabao ✅');return false}
+ var a=document.createElement('a');a.href='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('NEXORA Contact — '+document.getElementById('cTopic').value)+'&body='+encodeURIComponent(text);document.body.appendChild(a);a.click();a.remove();toast('Email app khul raha hai — wahan Send dabao ✅');return false}
 /* ============================================================
    NEXORA LOGIN SYSTEM — Email OTP + Password
    Backend: Supabase Auth (owner ka apna project)
@@ -1303,7 +1305,7 @@ function loadMyVideos(){
  client.from('creator_videos').select('*').eq('user_id',AUTH.user.id).order('created_at',{ascending:false})
   .then(function(res){
    if(res.error){
-    box.innerHTML='<p class="mut">Abhi tumhari koi video yahan nahi dikh rahi. Neeche se pehli video submit karo — ya <button class="flink" style="display:inline;color:var(--cyan);padding:0;min-height:0" onclick="go(\'creator\')">Creator page</button> se WhatsApp par bhejo.</p>';
+    box.innerHTML='<p class="mut">Abhi tumhari koi video yahan nahi dikh rahi. Neeche se pehli video submit karo — ya <button class="flink" style="display:inline;color:var(--cyan);padding:0;min-height:0" onclick="go(\'creator\')">Creator page</button> se email par bhejo.</p>';
     if(payoutEl)payoutEl.textContent='₹0';
     return;
    }
@@ -1330,7 +1332,7 @@ function loadMyVideos(){
     +'</div></div>';
    }).join('');
   }).catch(function(){
-   box.innerHTML='<p class="mut">Videos load nahi hui. Page dobara kholo ya WhatsApp par madad lo.</p>';
+   box.innerHTML='<p class="mut">Videos load nahi hui. Page dobara kholo ya <a href="mailto:'+SUPPORT_EMAIL+'">email par madad lo</a>.</p>';
    if(payoutEl)payoutEl.textContent='—';
   });
 }
@@ -1346,21 +1348,21 @@ function submitMyVideo(e){
  if(!AUTH.user){show('bad','Pehle login karo, phir video tumhare account se judegi.');return false}
  var meta=AUTH.user.user_metadata||{};
  var name=meta.full_name||meta.name||'';
- var waText='Namaste NEXORA, main Creator Program mein apni video submit karna chahta/chahti hoon.\n\nNaam: '+name+'\nTitle: '+title+'\nVideo: https://www.youtube.com/watch?v='+vid+'\nCategory: '+cat+'\n\nYe meri apni original educational video hai. Kripya review karke batayein.';
- var waBtn='<br><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent(waText)+'" target="_blank" rel="noopener">WhatsApp Se Submission Bhejo ↗</a>';
+ var mailText='Namaste NEXORA, main Creator Program mein apni video submit karna chahta/chahti hoon.\n\nNaam: '+name+'\nTitle: '+title+'\nVideo: https://www.youtube.com/watch?v='+vid+'\nCategory: '+cat+'\n\nYe meri apni original educational video hai. Kripya review karke batayein.';
+ var mailBtn='<br><a class="btn btn-g btn-sm" href="mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('NEXORA Creator Program — Video Submission')+'&body='+encodeURIComponent(mailText)+'">Email Se Submission Bhejo ↗</a>';
  var client=authClient();
- if(!client){show('bad','<b>Video abhi account mein save nahi ho sakti</b> — login connection complete hona baki hai. Tab tak WhatsApp se bhej do:'+waBtn);return false}
+ if(!client){show('bad','<b>Video abhi account mein save nahi ho sakti</b> — login connection complete hona baki hai. Tab tak email se bhej do:'+mailBtn);return false}
  var btn=document.getElementById('mvBtn');if(btn){btn.disabled=true;btn.textContent='Submit ho raha hai…'}
  client.from('creator_videos').insert({user_id:AUTH.user.id,creator_name:name,title:title,video_url:'https://www.youtube.com/watch?v='+vid,category:cat,status:'pending'})
   .then(function(res){
    if(btn){btn.disabled=false;btn.textContent='🎥 Video Submit Karo (Free)'}
-   if(res.error){show('bad','Video save nahi hui. WhatsApp se bhej do, review wahi se hoga:'+waBtn);return}
+   if(res.error){show('bad','Video save nahi hui. Email se bhej do, review wahi se hoga:'+mailBtn);return}
    show('ok','✅ <b>Video submit ho gayi!</b> Review ke baad woh NEXORA par lagegi. Status upar "Meri Videos" mein dikhega.');
    document.getElementById('mvTitle').value='';document.getElementById('mvLink').value='';document.getElementById('mvCat').value='';
    loadMyVideos();
   }).catch(function(){
    if(btn){btn.disabled=false;btn.textContent='🎥 Video Submit Karo (Free)'}
-   show('bad','Video save nahi hui. Internet check karo ya WhatsApp se bhej do:'+waBtn);
+   show('bad','Video save nahi hui. Internet check karo ya email se bhej do:'+mailBtn);
   });
  return false;
 }
