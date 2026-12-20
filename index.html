@@ -203,10 +203,10 @@ footer a:hover,footer button.flink:hover{color:#fff}
 .auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:16px;padding:6px;margin:18px 0 16px}
 .auth-tabs button{background:none;border:0;color:var(--mut);border-radius:12px;padding:13px 8px;font-weight:800;font-size:1rem;min-height:52px}
 .auth-tabs button.on{background:linear-gradient(92deg,#2563EB,#8B5CF6);color:#fff}
-.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 20px}
-.method-btn{background:rgba(255,255,255,.05);border:1.5px solid var(--line);color:var(--mut);border-radius:17px;padding:15px 6px 13px;font-weight:700;font-size:.9rem;line-height:1.35;min-height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-.method-btn .mi{font-size:1.65rem;line-height:1}
-.method-btn small{font-size:.72rem;font-weight:600;color:var(--dim)}
+.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:6px 0 20px}
+.method-btn{background:rgba(255,255,255,.05);border:1.5px solid var(--line);color:var(--mut);border-radius:18px;padding:20px 10px 18px;font-weight:800;font-size:1.05rem;line-height:1.35;min-height:116px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px}
+.method-btn .mi{font-size:2.05rem;line-height:1}
+.method-btn small{font-size:.82rem;font-weight:600;color:var(--dim)}
 .method-btn.on{color:#fff;border-color:var(--cyan);background:rgba(34,211,238,.12);box-shadow:0 0 0 1px rgba(34,211,238,.35),0 10px 26px rgba(0,0,0,.3)}
 .method-btn.on small{color:#a5f3fc}
 .role-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -218,8 +218,6 @@ footer a:hover,footer button.flink:hover{color:#fff}
 .big-btn{width:100%;padding:16px 20px;font-size:1.06rem;border-radius:16px;min-height:58px}
 .big-btn[disabled]{opacity:.55;cursor:wait;transform:none}
 .auth-input{padding:16px;font-size:1.05rem;border-radius:15px;min-height:56px}
-.phone-row{display:flex;gap:9px}
-.phone-row .cc{flex:none;display:grid;place-items:center;background:rgba(255,255,255,.09);border:1px solid var(--line);border-radius:15px;padding:0 16px;font-weight:800;font-size:1.05rem;min-height:56px}
 .otp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:8px 0 4px}
 .otp-box{width:100%;min-width:0;text-align:center;font-family:Sora;font-size:1.5rem;font-weight:800;padding:14px 0;border-radius:14px;min-height:64px}
 .pass-wrap{position:relative}
@@ -241,7 +239,7 @@ footer a:hover,footer button.flink:hover{color:#fff}
 .kv span{color:var(--dim);font-size:.9rem}.kv b{text-align:right;word-break:break-word}
 .myvid{display:flex;gap:13px;align-items:flex-start;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:14px;margin:10px 0}
 .myvid img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:11px;flex:none;background:#0f0f0f}
-@media(max-width:520px){.method-grid{gap:7px}.method-btn{font-size:.8rem;padding:13px 3px;min-height:86px}.otp-row{gap:5px}.otp-box{font-size:1.25rem;min-height:58px;padding:12px 0;border-radius:12px}.auth-card{padding:22px 16px}.myvid img{width:92px}}
+@media(max-width:520px){.method-grid{gap:9px}.method-btn{font-size:.98rem;padding:17px 6px 15px;min-height:106px}.otp-row{gap:5px}.otp-box{font-size:1.25rem;min-height:58px;padding:12px 0;border-radius:12px}.auth-card{padding:22px 16px}.myvid img{width:92px}}
 
 /* ===== LOGIN GATE — pehle login, phir sab modules ===== */
 body.locked{padding-bottom:0}
@@ -641,7 +639,7 @@ PAGES.about=function(){return `<section class="blk"><span class="eyebrow">About 
 <li><b>Verified opportunities</b> — sirf review ki gayi official listings par "Verified" label hota hai, aur apply karna hamesha free hai.</li>
 <li><b>Creator Program</b> — creators apni original educational video submit karte hain; review ke baad video platform par lagta hai aur payment views aur quality ke hisaab se, approval ke time tay terms par hota hai.</li>
 <li><b>Market payments</b> — paid ebooks ka payment Razorpay ke secure page par hota hai, ebook email par bheja jata hai.</li>
-<li><b>Account aur login</b> — email OTP, phone OTP ya password se login karo. OTP/password sirf login page par dalo, kisi ke saath share mat karo — NEXORA team chat ya call par ye kabhi nahi maangti.</li></ul></div>
+<li><b>Account aur login</b> — Email OTP ya password se login karo. OTP/password sirf login page par dalo, kisi ke saath share mat karo — NEXORA team chat ya call par ye kabhi nahi maangti.</li></ul></div>
 <div class="cta-row"><button class="btn btn-p" onclick="go('explore')">Explore Karo</button><button class="btn btn-g" onclick="go('contact')">Contact Karo</button></div>
 </section>`};
 
@@ -731,12 +729,12 @@ PAGES.dashboard=function(){
   var meta=u.user_metadata||{};
   var name=meta.full_name||meta.name||'NEXORA Learner';
   var role=(meta.role==='creator')?'🎥 Creator':'🎓 Student';
-  var contact=u.email||u.phone||'—';
+  var contact=u.email||'—';
   head='<div class="dash-head"><div class="avatar-big" aria-hidden="true">'+esc(name.trim().charAt(0).toUpperCase()||'N')+'</div><div style="flex:1;min-width:210px"><span class="eyebrow">Mera Dashboard</span><h2 style="margin:4px 0 2px">Namaste, <span class="grad">'+esc(name)+'</span> 👋</h2><p class="mut" style="margin:0">'+role+' &nbsp;•&nbsp; '+esc(contact)+'</p></div><button class="btn btn-g" onclick="authLogout()">Logout</button></div>';
   accountCard='<div class="panel"><h3>👤 Mera Account</h3><div class="kv">'
    +'<div><span>Naam</span><b>'+esc(name)+'</b></div>'
    +'<div><span>Role</span><b>'+role+'</b></div>'
-   +'<div><span>Email / Mobile</span><b>'+esc(contact)+'</b></div>'
+   +'<div><span>Email</span><b>'+esc(contact)+'</b></div>'
    +'<div><span>Creator Status</span><b id="dashCreatorStatus">'+(meta.role==='creator'?'Creator — video review ke baad publish hoga':'Student — creator banna hai to video submit karo')+'</b></div>'
    +'<div><span>Payout Baki</span><b id="dashPayout">Check ho raha hai…</b></div>'
    +'</div><p class="tiny" style="margin-top:12px">Payout views aur quality ke hisaab se hota hai. Terms approval ke time tay hote hain — koi fixed ya guaranteed rakam ka vaada nahi hai.</p>'
@@ -754,7 +752,7 @@ PAGES.dashboard=function(){
   head='<span class="eyebrow">Mera Dashboard</span><h2>Namaste, <span class="grad">Learner</span> 👋</h2>'
    +'<p class="lead">Login karne par yahan tumhara naam, tumhari videos, creator status aur payout baki dikhega. NEXORA ke saare modules login ke baad hi khulte hain.</p>'
    +'<div class="cta-row"><button class="btn btn-p" onclick="go(\'login\')">🔑 Login Karo</button><button class="btn btn-g" onclick="go(\'signup\')">✍️ Naya Account Banao</button></div>'
-   +(authConfigured()?'':'<div class="setup-note" style="max-width:720px"><b>🔧 Login setup chal raha hai:</b> Email OTP, phone OTP aur password — teeno ka poora system taiyaar hai. Live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai. Login live hote hi poora NEXORA khul jayega; tab tak creator video WhatsApp se submit ho sakti hai.</div>');
+   +(authConfigured()?'':'<div class="setup-note" style="max-width:720px"><b>🔧 Login setup chal raha hai:</b> Email OTP aur password — dono ka poora system taiyaar hai. Live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai. Login live hote hi poora NEXORA khul jayega; tab tak creator video WhatsApp se submit ho sakti hai.</div>');
   accountCard='<div class="panel"><h3>🎥 Creator Bano</h3><p class="mut">Apni original educational video submit karo — review ke baad woh NEXORA par lagegi, channel ke naam ke saath, aur views ke hisaab se payment ka mauka milega.</p><div class="row" style="margin-top:12px"><button class="btn btn-p btn-sm" onclick="go(\'creator\')">Video Submit Karo →</button><button class="btn btn-g btn-sm" onclick="go(\'login\')">Login Karo</button></div></div>';
   creatorCard='';
  }
@@ -777,7 +775,7 @@ PAGES.privacy=function(){return `<section class="blk"><span class="eyebrow">Priv
 <div class="panel" style="margin-top:18px;line-height:1.75;color:var(--mut)">
 <p><b style="color:#fff">Minimal jaankari:</b> NEXORA sirf wahi jaankari maangta hai jo seekhne ke liye zaroori ho. Password, financial jaankari ya identity documents ordinary forms mein kabhi nahi maange jate.</p>
 <p><b style="color:#fff">Koi public directory nahi:</b> User records kabhi public nahi hote. Strangers ke beech direct messaging nahi hoti.</p>
-<p><b style="color:#fff">Tumhara data:</b> Resume builder ki details aur saved items sirf tumhare browser session mein rehte hain. Login ke liye email/mobile aur account jaankari Supabase Auth mein surakshit rehti hai; password hum kabhi nahi dekh sakte. Creator video aur payout ki jaankari tumhare account se judi rehti hai aur public nahi hoti.</p>
+<p><b style="color:#fff">Tumhara data:</b> Resume builder ki details aur saved items sirf tumhare browser session mein rehte hain. Login ke liye email aur account jaankari Supabase Auth mein surakshit rehti hai; password hum kabhi nahi dekh sakte. Creator video aur payout ki jaankari tumhare account se judi rehti hai aur public nahi hoti.</p>
 <p><b style="color:#fff">Baccho ki safety:</b> Forms age-appropriate rakhe gaye hain. 18 se kam umar ke learners ko parents/guardian ki jaankari mein platform use karna chahiye.</p>
 <p><b style="color:#fff">Indian law:</b> NEXORA applicable Indian privacy aur child-safety requirements ka paalan karne ke liye design kiya gaya hai. Real accounts launch hone par poori policy update hogi.</p>
 </div></section>`};
@@ -793,7 +791,7 @@ PAGES.terms=function(){return `<section class="blk"><span class="eyebrow">Terms 
 
 /* ============ ROUTING & NAV ============ */
 var NAV=[['home','nav_home','🏠'],['explore','nav_explore','🧭'],['learn','nav_learn','📚'],['projects','nav_projects','🎒'],['career','nav_career','🗺️'],['opportunities','nav_opportunities','💼'],['assistant','nav_assistant','🤖'],['market','nav_market','🛒'],['creator','nav_creator','🎥'],['about','nav_about','✦'],['contact','nav_contact','💬']];
-var TITLES={home:'NEXORA — Empowering Every Potential.',explore:'Explore — NEXORA',learn:'NEXORA Learn — Skills & Roadmaps',skills:'Explore Skills — NEXORA',resources:'Learning Resources — NEXORA',projects:'NEXORA Projects — Practical Assignments',career:'NEXORA Career — Resume, Interview, Roadmaps',resume:'Resume Builder — NEXORA',interview:'Interview Preparation — NEXORA',opportunities:'NEXORA Opportunities — Internships, Jobs, Scholarships',assistant:'NEXORA AI Assistant',market:'NEXORA Market — Ebooks & Services',creator:'Creator Bano — Apni Video Dalo | NEXORA',about:'About NEXORA',contact:'Contact — NEXORA',login:'Login — Email OTP, Phone OTP, Password | NEXORA',signup:'Naya Account Banao — NEXORA',dashboard:'Mera Dashboard — NEXORA',privacy:'Privacy Policy — NEXORA',terms:'Terms of Use — NEXORA'};
+var TITLES={home:'NEXORA — Empowering Every Potential.',explore:'Explore — NEXORA',learn:'NEXORA Learn — Skills & Roadmaps',skills:'Explore Skills — NEXORA',resources:'Learning Resources — NEXORA',projects:'NEXORA Projects — Practical Assignments',career:'NEXORA Career — Resume, Interview, Roadmaps',resume:'Resume Builder — NEXORA',interview:'Interview Preparation — NEXORA',opportunities:'NEXORA Opportunities — Internships, Jobs, Scholarships',assistant:'NEXORA AI Assistant',market:'NEXORA Market — Ebooks & Services',creator:'Creator Bano — Apni Video Dalo | NEXORA',about:'About NEXORA',contact:'Contact — NEXORA',login:'Login — Email OTP aur Password | NEXORA',signup:'Naya Account Banao — NEXORA',dashboard:'Mera Dashboard — NEXORA',privacy:'Privacy Policy — NEXORA',terms:'Terms of Use — NEXORA'};
 function renderNav(){
  document.getElementById('topnav').innerHTML=NAV.map(function(n){return '<button class="'+(current===n[0]?'on':'')+'" onclick="go(\''+n[0]+'\')">'+t(n[1])+'</button>'}).join('');
  var bn=[['home','bn_home','🏠'],['learn','bn_learn','📚'],['career','bn_career','🗺️'],['assistant','bn_ai','🤖'],['dashboard','bn_profile','👤']];
@@ -936,7 +934,7 @@ function sendContact(e){e.preventDefault();var name=gv('cName'),msg=gv('cMsg');
  var text='Namaste NEXORA, main '+name+'.\nTopic: '+document.getElementById('cTopic').value+'\n\n'+msg;
  window.open('https://wa.me/919712545922?text='+encodeURIComponent(text),'_blank');toast('WhatsApp khul raha hai — wahan Send dabao ✅');return false}
 /* ============================================================
-   NEXORA LOGIN SYSTEM — Email OTP + Phone OTP + Password
+   NEXORA LOGIN SYSTEM — Email OTP + Password
    Backend: Supabase Auth (owner ka apna project)
 
    ★ OWNER KE LIYE SETUP (live OTP ke liye ye zaroori hai) ★
@@ -948,14 +946,10 @@ function sendContact(e){e.preventDefault();var name=gv('cName'),msg=gv('cMsg');
       Email Templates → "Magic Link" template mein
       {{ .Token }} likho, taaki email mein code aaye
       (sirf link nahi).
-   3. Phone OTP ke liye: Authentication → Providers → Phone ON
-      karo aur ek SMS provider (Twilio / MessageBird / Vonage
-      aadi) connect karo. SMS provider bina phone par OTP
-      nahi jayega — SMS ka kharcha provider ke hisaab se lagega.
-   4. Authentication → URL Configuration mein website ka
+   3. Authentication → URL Configuration mein website ka
       address (Site URL + Redirect URLs) add karo, taaki
       email confirm / password reset link sahi jagah khule.
-   5. Dashboard ki "Meri Videos + Payout" ke liye Supabase
+   4. Dashboard ki "Meri Videos + Payout" ke liye Supabase
       SQL Editor mein ye table banao (RLS ke saath):
 
       create table public.creator_videos (
@@ -988,7 +982,7 @@ function authConfigured(){
  var k=String(SUPABASE_CONFIG.anonKey||'').trim();
  return k.length>30 && k.indexOf('YAHAN_')!==0 && (k.indexOf('eyJ')===0 || k.indexOf('sb_publishable_')===0);
 }
-var AUTH={user:null,client:null,method:'emailOtp',mode:'login',role:'student',channel:'',identifier:'',name:'',next:'',resendTimer:null};
+var AUTH={user:null,client:null,method:'emailOtp',mode:'login',role:'student',identifier:'',name:'',next:'',resendTimer:null};
 function authClient(){
  if(!authConfigured())return null;
  if(AUTH.client)return AUTH.client;
@@ -1000,13 +994,13 @@ function authClient(){
 }
 function authPageHtml(mode){
  AUTH.mode=(mode==='signup')?'signup':'login';
- if(AUTH.method==='verify')AUTH.method='emailOtp';
+ if(AUTH.method!=='password')AUTH.method='emailOtp';
  return '<section class="blk" style="padding-top:32px"><div class="auth-wrap">'
  +'<div style="text-align:center">'
  +'<svg class="gate-logo" viewBox="0 0 48 48" role="img" aria-label="NEXORA logo"><defs><linearGradient id="nxgGate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".55" stop-color="#2563EB"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs><rect x="2" y="2" width="44" height="44" rx="13" fill="rgba(37,99,235,.14)" stroke="url(#nxgGate)" stroke-width="2"/><path d="M14 34V14l20 20V14" fill="none" stroke="url(#nxgGate)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
  +'<div class="gate-name">NEXORA</div><div class="gate-tag">Empowering Every Potential.</div>'
  +'<h2 style="margin-top:22px">'+(AUTH.mode==='signup'?'Naya account banao, <span class="grad">seekhna shuru karo</span>':'Pehle login karo, <span class="grad">phir seekho</span>')+'</h2>'
- +'<p class="mut" style="line-height:1.65;max-width:480px;margin:0 auto">NEXORA ke saare courses aur modules login ke baad khulte hain. Email OTP, phone OTP ya password — jo aasan lage woh chuno. Naye ho to Student ya Creator account banao.</p></div>'
+ +'<p class="mut" style="line-height:1.65;max-width:480px;margin:0 auto">NEXORA ke saare courses aur modules login ke baad khulte hain. Email OTP ya password — jo aasan lage woh chuno. Naye ho to Student ya Creator account banao.</p></div>'
  +'<div id="authBox" style="margin-top:22px"></div>'
  +'<p class="tiny" style="text-align:center;margin-top:16px;line-height:1.7">🛡️ OTP aur password sirf isi NEXORA login page par dalo.<br>Kisi ko bhi — NEXORA team ko bhi — OTP ya password kabhi mat batao.</p>'
  +'</div></section>';
@@ -1017,7 +1011,7 @@ function renderAuth(){
   var meta=AUTH.user.user_metadata||{};
   var name=meta.full_name||meta.name||'NEXORA Learner';
   box.innerHTML='<div class="auth-card" style="text-align:center"><div class="avatar-big" style="margin:0 auto 14px">'+esc(name.trim().charAt(0).toUpperCase()||'N')+'</div>'
-  +'<h3 class="sora" style="font-size:1.35rem">Tum login ho ✅</h3><p class="mut">'+esc(name)+' • '+esc(AUTH.user.email||AUTH.user.phone||'')+'</p>'
+  +'<h3 class="sora" style="font-size:1.35rem">Tum login ho ✅</h3><p class="mut">'+esc(name)+' • '+esc(AUTH.user.email||'')+'</p>'
   +'<button class="btn btn-p big-btn" onclick="go(\'dashboard\')">Mera Dashboard Kholo →</button>'
   +'<div class="auth-links"><button onclick="authLogout()">Logout karo</button></div></div>';
   return;
@@ -1027,7 +1021,6 @@ function renderAuth(){
  +'<div class="auth-tabs" role="tablist"><button class="'+(!signup?'on':'')+'" onclick="setAuthMode(\'login\')">Login</button><button class="'+(signup?'on':'')+'" onclick="setAuthMode(\'signup\')">Naya Account</button></div>'
  +'<label>Tareeka chuno</label><div class="method-grid">'
  +'<button class="method-btn'+(m==='emailOtp'?' on':'')+'" onclick="setAuthMethod(\'emailOtp\')"><span class="mi">📧</span>Email OTP<small>Email par 6-digit code</small></button>'
- +'<button class="method-btn'+(m==='phoneOtp'?' on':'')+'" onclick="setAuthMethod(\'phoneOtp\')"><span class="mi">📱</span>Phone OTP<small>SMS par 6-digit code</small></button>'
  +'<button class="method-btn'+(m==='password'?' on':'')+'" onclick="setAuthMethod(\'password\')"><span class="mi">🔑</span>Password<small>Email + password</small></button>'
  +'</div>';
  if(m==='verify'){
@@ -1052,9 +1045,6 @@ function renderAuth(){
   if(m==='emailOtp'){
    html+='<div class="field"><label>Email *</label><input id="auEmail" class="auth-input" type="email" placeholder="name@example.com" autocomplete="email" value="'+esc(AUTH.identifier)+'">'
    +'<p class="tiny" style="margin-top:7px">Is email par 6-digit OTP aayega. Password yaad rakhne ki tension nahi.</p></div>';
-  }else if(m==='phoneOtp'){
-   html+='<div class="field"><label>Mobile Number *</label><div class="phone-row"><span class="cc">🇮🇳 +91</span><input id="auPhone" class="auth-input" type="tel" inputmode="numeric" maxlength="10" placeholder="98XXXXXXXX" autocomplete="tel" value="'+esc(AUTH.identifier.replace(/^\+91/,''))+'"></div>'
-   +'<p class="tiny" style="margin-top:7px">Is number par SMS se 6-digit OTP aayega.</p></div>';
   }else{
    html+='<div class="field"><label>Email *</label><input id="auEmail" class="auth-input" type="email" placeholder="name@example.com" autocomplete="email" value="'+esc(AUTH.identifier)+'"></div>'
    +'<div class="field"><label>Password *</label><div class="pass-wrap"><input id="auPass" class="auth-input" type="password" placeholder="'+(signup?'Kam se kam 6 akshar ka password banao':'Apna password dalo')+'" autocomplete="'+(signup?'new-password':'current-password')+'"><button type="button" class="pass-toggle" onclick="togglePass(this)">Dikhao</button></div>'
@@ -1070,7 +1060,7 @@ function renderAuth(){
   +'</div>';
  }
  if(!authConfigured()||!window.supabase){
-  html+='<div class="setup-note"><b>🔧 Login abhi setup ho raha hai.</b> Teeno tareeke taiyaar hain — live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai, isliye abhi OTP nahi aayega. Login live hote hi poora NEXORA khul jayega.'
+  html+='<div class="setup-note"><b>🔧 Login abhi setup ho raha hai.</b> Dono tareeke taiyaar hain — live OTP bhejne ke liye NEXORA team ko Supabase connection complete karna hai, isliye abhi OTP nahi aayega. Login live hote hi poora NEXORA khul jayega.'
   +'<div style="margin-top:10px"><a class="btn btn-g btn-sm" href="https://wa.me/919712545922?text='+encodeURIComponent('Namaste NEXORA, mujhe login/account ke baare mein jaankari chahiye.')+'" target="_blank" rel="noopener">WhatsApp Par Madad Lo ↗</a></div></div>';
  }
  html+='</div>';
@@ -1079,7 +1069,7 @@ function renderAuth(){
  if(first&&window.innerWidth>700)first.focus();
 }
 function authVerifyHtml(){
- var dest=AUTH.channel==='phone'?AUTH.identifier:AUTH.identifier;
+ var dest=AUTH.identifier;
  return '<div style="text-align:center"><div style="font-size:2.6rem;line-height:1">📩</div>'
  +'<h3 class="sora" style="font-size:1.3rem;margin-top:10px">OTP dalo</h3>'
  +'<p class="mut small" style="line-height:1.65">6-digit code <b style="color:#fff">'+esc(dest)+'</b> par bheja gaya hai.<br>Code kisi ko mat batao — NEXORA team bhi kabhi nahi maangegi.</p></div>'
@@ -1088,15 +1078,14 @@ function authVerifyHtml(){
  +[0,1,2,3,4,5].map(function(i){return '<input class="otp-box" id="otp'+i+'" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="'+(i===0?'one-time-code':'off')+'" maxlength="1" aria-label="OTP digit '+(i+1)+'" oninput="otpInput(this,'+i+')" onkeydown="otpKey(event,'+i+')" onpaste="otpPaste(event)" onfocus="this.select()">'}).join('')
  +'</div><div id="auStatus"></div>'
  +'<button class="btn btn-p big-btn" type="submit" id="auBtn" style="margin-top:14px">✅ OTP Check Karke Login Karo</button></form>'
- +'<div class="auth-links"><button id="resendBtn" onclick="authResend()">OTP dobara bhejo</button><button onclick="authBack()">← Number/Email badlo</button></div>';
+ +'<div class="auth-links"><button id="resendBtn" onclick="authResend()">OTP dobara bhejo</button><button onclick="authBack()">← Email badlo</button></div>';
 }
-function setAuthMode(mode){AUTH.mode=mode;if(AUTH.method==='verify')AUTH.method=AUTH.channel==='phone'?'phoneOtp':'emailOtp';renderAuth()}
-function setAuthMethod(m){keepAuthInputs();AUTH.method=m;if(AUTH.mode==='forgot')AUTH.mode='login';renderAuth()}
+function setAuthMode(mode){AUTH.mode=mode;if(AUTH.method==='verify')AUTH.method='emailOtp';renderAuth()}
+function setAuthMethod(m){keepAuthInputs();AUTH.method=(m==='password')?'password':'emailOtp';if(AUTH.mode==='forgot')AUTH.mode='login';renderAuth()}
 function setAuthRole(r){keepAuthInputs();AUTH.role=r;renderAuth()}
 function keepAuthInputs(){
  var n=document.getElementById('auName');if(n)AUTH.name=n.value.trim();
  var e=document.getElementById('auEmail');if(e)AUTH.identifier=e.value.trim();
- var p=document.getElementById('auPhone');if(p)AUTH.identifier=p.value.trim();
 }
 function togglePass(btn){var inp=document.getElementById('auPass');if(!inp)return;var show=inp.type==='password';inp.type=show?'text':'password';btn.textContent=show?'Chhupao':'Dikhao'}
 function authStatus(kind,html){
@@ -1120,7 +1109,6 @@ function friendlyAuthError(err){
  if(msg.indexOf('token has expired')>-1||msg.indexOf('otp')>-1&&msg.indexOf('expired')>-1)return 'OTP expire ho gaya hai. "OTP dobara bhejo" dabao aur naya code dalo.';
  if(msg.indexOf('invalid')>-1&&(msg.indexOf('token')>-1||msg.indexOf('otp')>-1))return 'OTP galat hai. Code dobara check karke dalo.';
  if(msg.indexOf('rate limit')>-1||msg.indexOf('too many')>-1)return 'Bahut zyada try ho gaya. Kuch minute ruko, phir try karo.';
- if(msg.indexOf('sms')>-1||msg.indexOf('phone')>-1&&msg.indexOf('provider')>-1)return 'Phone OTP abhi chalu nahi hai (SMS setup baki hai). Email OTP ya password se login karo.';
  if(msg.indexOf('password')>-1&&msg.indexOf('6')>-1)return 'Password kam se kam 6 akshar ka rakho.';
  if(msg.indexOf('failed to fetch')>-1||msg.indexOf('network')>-1)return 'Internet connection check karo aur dobara try karo.';
  return 'Kuch gadbad ho gayi. Dobara try karo — dikkat rahe to WhatsApp par madad lo.';
@@ -1133,7 +1121,6 @@ function authSubmit(e){
  var client=authClient();
  if(AUTH.method==='emailOtp'){
   if(!validEmail(AUTH.identifier)){authStatus('bad','Sahi email likho — jaise name@example.com');return false}
-  AUTH.channel='email';
   if(!client){setupPendingStatus();return false}
   authBusy(true,'OTP bheja ja raha hai…');
   client.auth.signInWithOtp({email:AUTH.identifier,options:{shouldCreateUser:true,data:{full_name:AUTH.name||undefined,role:AUTH.role}}})
@@ -1141,20 +1128,6 @@ function authSubmit(e){
     if(res.error){authBusy(false,'📩 OTP Bhejo');authStatus('bad',friendlyAuthError(res.error));return}
     AUTH.method='verify';renderAuth();startResendTimer();
     authStatus('ok','✅ OTP tumhare email par bhej diya gaya hai. Inbox aur spam folder dono check karo.');
-   }).catch(function(err){authBusy(false,'📩 OTP Bhejo');authStatus('bad',friendlyAuthError(err))});
-  return false;
- }
- if(AUTH.method==='phoneOtp'){
-  var digits=AUTH.identifier.replace(/\D/g,'').replace(/^91(?=\d{10}$)/,'');
-  if(!/^[6-9]\d{9}$/.test(digits)){authStatus('bad','Sahi 10-digit mobile number dalo — jaise 98XXXXXXXX');return false}
-  AUTH.identifier='+91'+digits;AUTH.channel='phone';
-  if(!client){setupPendingStatus();return false}
-  authBusy(true,'OTP bheja ja raha hai…');
-  client.auth.signInWithOtp({phone:AUTH.identifier,options:{shouldCreateUser:true,data:{full_name:AUTH.name||undefined,role:AUTH.role}}})
-   .then(function(res){
-    if(res.error){authBusy(false,'📩 OTP Bhejo');authStatus('bad',friendlyAuthError(res.error));return}
-    AUTH.method='verify';renderAuth();startResendTimer();
-    authStatus('ok','✅ OTP tumhare mobile par SMS se bhej diya gaya hai.');
    }).catch(function(err){authBusy(false,'📩 OTP Bhejo');authStatus('bad',friendlyAuthError(err))});
   return false;
  }
@@ -1225,9 +1198,7 @@ function authVerify(e){
  var client=authClient();
  if(!client){setupPendingStatus();return false}
  authBusy(true,'OTP check ho raha hai…');
- var payload=AUTH.channel==='phone'
-  ?{phone:AUTH.identifier,token:code,type:'sms'}
-  :{email:AUTH.identifier,token:code,type:'email'};
+ var payload={email:AUTH.identifier,token:code,type:'email'};
  client.auth.verifyOtp(payload).then(function(res){
   if(res.error){authBusy(false,'✅ OTP Check Karke Login Karo');authStatus('bad',friendlyAuthError(res.error));return}
   authSuccess();
@@ -1239,7 +1210,7 @@ function authResend(){
  if(btn&&btn.disabled)return;
  var client=authClient();
  if(!client){setupPendingStatus();return}
- var payload=AUTH.channel==='phone'?{phone:AUTH.identifier}:{email:AUTH.identifier};
+ var payload={email:AUTH.identifier};
  client.auth.signInWithOtp(payload).then(function(res){
   if(res.error){authStatus('bad',friendlyAuthError(res.error));return}
   authStatus('ok','✅ Naya OTP bhej diya gaya hai.');
@@ -1257,7 +1228,7 @@ function startResendTimer(){
  }
  tick();AUTH.resendTimer=setInterval(tick,1000);
 }
-function authBack(){AUTH.method=AUTH.channel==='phone'?'phoneOtp':'emailOtp';renderAuth()}
+function authBack(){AUTH.method='emailOtp';renderAuth()}
 function authSuccess(){
  var client=authClient();
  function finish(user){
