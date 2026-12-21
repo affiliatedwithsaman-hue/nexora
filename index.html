@@ -241,6 +241,71 @@ footer a:hover,footer button.flink:hover{color:#fff}
 .myvid img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:11px;flex:none;background:#0f0f0f}
 @media(max-width:520px){.method-grid{gap:9px}.method-btn{font-size:.98rem;padding:17px 6px 15px;min-height:106px}.otp-row{gap:5px}.otp-box{font-size:1.25rem;min-height:58px;padding:12px 0;border-radius:12px}.auth-card{padding:22px 16px}.myvid img{width:92px}}
 
+/* ===== PREMIUM AUTH — signup flow / password strength / twofold OTP ===== */
+.auth-card{position:relative;overflow:hidden;border-radius:30px;padding:28px 24px;background:linear-gradient(165deg,rgba(37,99,235,.2),rgba(139,92,246,.15) 52%,rgba(34,211,238,.07));box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.auth-card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#22D3EE,#8B5CF6,transparent)}
+.auth-glow{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+.auth-glow.g1{background:rgba(34,211,238,.55);top:-110px;right:-70px}
+.auth-glow.g2{background:rgba(139,92,246,.55);bottom:-130px;left:-80px}
+.auth-card>*:not(.auth-glow){position:relative;z-index:1}
+.auth-card>.auth-glow{position:absolute;z-index:0}
+/* signup steps: Jaankari → Verify → Shuru */
+.auth-steps{display:flex;align-items:center;gap:0;margin:2px 2px 20px}
+.auth-step{display:flex;align-items:center;gap:8px;flex:none}
+.auth-step .dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:.86rem;color:var(--dim);background:rgba(255,255,255,.06);border:1.5px solid var(--line);transition:.3s}
+.auth-step span{font-size:.84rem;font-weight:700;color:var(--dim);transition:.3s}
+.auth-step.on .dot{color:#fff;background:linear-gradient(135deg,#2563EB,#8B5CF6);border-color:transparent;box-shadow:0 0 0 4px rgba(99,102,241,.22),0 8px 20px rgba(79,70,229,.5)}
+.auth-step.on span{color:#fff}
+.auth-step.done .dot{color:#052e22;background:var(--green);border-color:transparent}
+.auth-step.done span{color:#a7f3d0}
+.auth-step-line{flex:1;height:2px;margin:0 10px;border-radius:99px;background:rgba(148,163,255,.22);position:relative;overflow:hidden}
+.auth-step-line i{position:absolute;inset:0;width:0;background:linear-gradient(90deg,#22D3EE,#34D399);transition:width .45s ease}
+.auth-step-line.fill i{width:100%}
+@media(max-width:460px){.auth-step span{display:none}.auth-step.on span{display:block}}
+/* live profile preview (signup) */
+.profile-preview{display:flex;align-items:center;gap:14px;background:rgba(8,11,24,.45);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin:0 0 18px;backdrop-filter:blur(8px)}
+.profile-preview .pava{width:54px;height:54px;flex:none;border-radius:17px;display:grid;place-items:center;font-family:Sora;font-size:1.45rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#0891B2,#2563EB 55%,#8B5CF6);border:1px solid rgba(255,255,255,.3);box-shadow:0 10px 24px rgba(37,99,235,.45)}
+.profile-preview b{font-family:Sora;font-size:1.02rem;display:block;line-height:1.3;word-break:break-word}
+.profile-preview small{color:var(--mut);font-size:.84rem}
+.profile-preview .ptag{margin-left:auto;flex:none}
+/* password strength meter */
+.pw-meter{margin-top:12px;background:rgba(8,11,24,.45);border:1px solid var(--line);border-radius:18px;padding:14px 15px}
+.pw-tube{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.pw-seg{height:9px;border-radius:99px;background:rgba(255,255,255,.1);box-shadow:inset 0 1.5px 3px rgba(0,0,0,.5);transition:.35s}
+.pw-seg.lit.s0{background:#FB7185;box-shadow:0 0 12px rgba(251,113,133,.55)}
+.pw-seg.lit.s1{background:#F59E0B;box-shadow:0 0 12px rgba(245,158,11,.5)}
+.pw-seg.lit.s2{background:#FBBF24;box-shadow:0 0 12px rgba(251,191,36,.5)}
+.pw-seg.lit.s3{background:#22D3EE;box-shadow:0 0 12px rgba(34,211,238,.55)}
+.pw-seg.lit.s4{background:#34D399;box-shadow:0 0 14px rgba(52,211,153,.6)}
+.pw-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+.pw-label{font-family:Sora;font-weight:800;font-size:.98rem}
+.pw-crack{color:var(--dim);font-size:.82rem}
+.pw-rules{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.pw-rule{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--dim);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:6px 11px;transition:.25s}
+.pw-rule .tick{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--dim);display:grid;place-items:center;font-size:.62rem;color:transparent;transition:.25s}
+.pw-rule.met{color:#a7f3d0;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.1)}
+.pw-rule.met .tick{background:var(--green);border-color:var(--green);color:#052e22}
+.pw-warn{display:none;margin-top:11px;color:#fecdd3;background:rgba(251,113,133,.1);border:1px solid rgba(251,113,133,.45);border-radius:12px;padding:10px 12px;font-size:.86rem;line-height:1.55}
+.pw-warn.show{display:block}
+.pw-suggest{margin-top:12px;width:100%;background:rgba(34,211,238,.1);border:1px dashed rgba(34,211,238,.55);color:#a5f3fc;border-radius:13px;padding:12px;font-weight:800;font-size:.92rem;min-height:48px}
+.pw-suggest:hover{background:rgba(34,211,238,.18)}
+/* twofold OTP: 482 · 916 — do hisse, beech me dash */
+.otp-row{grid-template-columns:repeat(3,minmax(0,1fr)) auto repeat(3,minmax(0,1fr));align-items:center}
+.otp-dash{font-family:Sora;font-size:1.6rem;font-weight:800;color:var(--dim);transition:.3s;padding:0 1px}
+.otp-row.half1 .otp-dash,.otp-row.half2 .otp-dash{color:#22D3EE;text-shadow:0 0 16px rgba(34,211,238,.8);transform:scale(1.25)}
+.otp-box{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));box-shadow:inset 0 2px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12);transition:.25s;caret-color:#22D3EE}
+.otp-box:focus{outline:none;border-color:#22D3EE;box-shadow:0 0 0 3px rgba(34,211,238,.3),0 10px 24px rgba(0,0,0,.35);transform:translateY(-2px)}
+.otp-box.filled{color:#fff;background:linear-gradient(160deg,rgba(37,99,235,.65),rgba(139,92,246,.6));border-color:rgba(165,243,252,.65);box-shadow:0 10px 24px rgba(79,70,229,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+.otp-row.ok .otp-box{background:linear-gradient(160deg,#059669,#34D399);border-color:#6ee7b7;box-shadow:0 10px 26px rgba(52,211,153,.5)}
+.otp-row.ok .otp-dash{color:#34D399}
+.otp-row.err .otp-box{border-color:rgba(251,113,133,.8)}
+.otp-seam{height:5px;border-radius:99px;background:rgba(255,255,255,.09);margin:14px 2px 2px;overflow:hidden}
+.otp-seam i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#22D3EE,#2563EB,#8B5CF6);transition:width .35s ease}
+.otp-row.ok + .otp-seam i{background:linear-gradient(90deg,#34D399,#6ee7b7)}
+@keyframes otpShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.otp-row.shake{animation:otpShake .45s ease}
+.auth-input:focus{box-shadow:0 0 0 3px rgba(34,211,238,.25),0 12px 28px rgba(0,0,0,.3)}
+
 /* ===== LOGIN GATE — pehle login, phir sab modules ===== */
 body.locked{padding-bottom:0}
 body.locked nav.main,body.locked footer,body.locked .bottomnav,body.locked .menubtn,body.locked .login-btn{display:none!important}
@@ -935,7 +1000,68 @@ function sendContact(e){e.preventDefault();var name=gv('cName'),msg=gv('cMsg');
  if(!name||msg.length<10){toast('Form mein kuch adhura hai — laal message dekho.');return false}
  var text='Namaste NEXORA, main '+name+'.\nTopic: '+document.getElementById('cTopic').value+'\n\n'+msg;
  var a=document.createElement('a');a.href='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('NEXORA Contact — '+document.getElementById('cTopic').value)+'&body='+encodeURIComponent(text);document.body.appendChild(a);a.click();a.remove();toast('Email app khul raha hai — wahan Send dabao ✅');return false}
-/* NEXORA LOGIN SYSTEM - Email OTP + Password (Supabase Auth) */
+/* ============================================================
+   NEXORA LOGIN SYSTEM — Email OTP + Password
+   Backend: Supabase Auth (owner ka apna project)
+
+   ★ OWNER KE LIYE SETUP (live OTP ke liye ye zaroori hai) ★
+   1. Supabase Dashboard → Project Settings → API →
+      "anon public" key copy karke neeche SUPABASE_CONFIG.anonKey
+      mein dalo. (Service-role / secret key yahan KABHI mat dalo.)
+   2. Authentication → Providers → Email ON karo.
+      Email OTP ke 6-digit code ke liye: Authentication →
+      Email Templates → "Magic Link" template mein
+      {{ .Token }} likho, taaki email mein code aaye
+      (sirf link nahi).
+   3. Authentication → URL Configuration mein website ka
+      address (Site URL + Redirect URLs) add karo, taaki
+      email confirm / password reset link sahi jagah khule.
+   4. Dashboard ki "Meri Videos + Payout" ke liye Supabase
+      SQL Editor mein ye table banao (RLS ke saath):
+
+      create table public.creator_videos (
+        id uuid primary key default gen_random_uuid(),
+        user_id uuid not null references auth.users(id),
+        creator_name text,
+        title text not null,
+        video_url text not null,
+        category text,
+        status text not null default 'pending',
+        views bigint not null default 0,
+        payout_due numeric not null default 0,
+        created_at timestamptz not null default now()
+      );
+      alter table public.creator_videos enable row level security;
+      create policy "apni video dekho" on public.creator_videos
+        for select using (auth.uid() = user_id);
+      create policy "apni video dalo" on public.creator_videos
+        for insert with check (auth.uid() = user_id);
+
+   5. Login wale users owner panel me dikhne ke liye profiles
+      table banao. Login par (OTP / password / pehle se login
+      session) website khud syncMyProfile se profile save/update
+      karti hai — id, email, full_name, user_type, last_login_at:
+
+      create table public.profiles (
+        id uuid primary key references auth.users(id),
+        email text,
+        full_name text,
+        user_type text not null default 'student',
+        last_login_at timestamptz,
+        created_at timestamptz not null default now()
+      );
+      alter table public.profiles enable row level security;
+      create policy "apni profile dekho" on public.profiles
+        for select using (auth.uid() = id);
+      create policy "apni profile dalo" on public.profiles
+        for insert with check (auth.uid() = id);
+      create policy "apni profile badlo" on public.profiles
+        for update using (auth.uid() = id) with check (auth.uid() = id);
+
+   Jab tak anon key nahi dali jati, page saaf batata hai ki
+   login setup chal raha hai — koi jhootha "OTP bhej diya"
+   ya "login ho gaya" nahi dikhaya jata.
+   ============================================================ */
 var SUPABASE_CONFIG={
  url:'https://wdwxeoleyeeaetzejemd.supabase.co',
  anonKey:'sb_publishable_vvMRn6RIiaBXKTkcRN0ERQ_VRIo3Gv5'
@@ -988,6 +1114,119 @@ function authPageHtml(mode){
  +'<p class="tiny" style="text-align:center;margin-top:16px;line-height:1.7">🛡️ OTP aur password sirf isi NEXORA login page par dalo.<br>Kisi ko bhi — NEXORA team ko bhi — OTP ya password kabhi mat batao.</p>'
  +'</div></section>';
 }
+/* Signup flow steps: 1 Jaankari → 2 Verify → 3 Shuru */
+function authStepsHtml(){
+ var stage=(AUTH.method==='verify')?2:1;
+ var labels=['Jaankari','Verify','Shuru karo'];
+ var html='<div class="auth-steps" aria-label="Signup ke steps">';
+ for(var i=1;i<=3;i++){
+  if(i>1)html+='<div class="auth-step-line'+(stage>=i?' fill':'')+'"><i></i></div>';
+  html+='<div class="auth-step'+(stage===i?' on':(stage>i?' done':''))+'"><span class="dot">'+(stage>i?'✓':i)+'</span><span>'+labels[i-1]+'</span></div>';
+ }
+ return html+'</div>';
+}
+function signupPreviewHtml(){
+ var name=(AUTH.name||'').trim();
+ var initial=name?name.charAt(0).toUpperCase():'N';
+ return '<div class="profile-preview"><div class="pava" id="pvAva">'+esc(initial)+'</div>'
+ +'<div><b id="pvName">'+esc(name||'Tumhara naam yahan dikhega')+'</b><small id="pvRole">'+(AUTH.role==='creator'?'🎥 Creator account':'🎓 Student account')+' • NEXORA</small></div>'
+ +'<span class="tag cy ptag">Naya Account</span></div>';
+}
+function updSignupPreview(){
+ var inp=document.getElementById('auName');if(!inp)return;
+ var name=inp.value.trim();
+ var a=document.getElementById('pvAva'),n=document.getElementById('pvName');
+ if(a)a.textContent=name?name.charAt(0).toUpperCase():'N';
+ if(n)n.textContent=name||'Tumhara naam yahan dikhega';
+}
+/* Password strength — reference design ka model, Hinglish labels.
+   Sirf guidance hai: account banane ki asli shart pehle jaisi hi hai (kam se kam 6 akshar). */
+var PW_COMMON=['password','passw0rd','qwerty','qwertyuiop','letmein','iloveyou','welcome','admin','monkey','dragon','football','sunshine','princess','abcdef','login','master','hello','india','nexora','krishna','ganesh','rahul','rohit','sachin','mumbai','delhi'];
+function pwStrength(pw){
+ var rules={length:pw.length>=12,case:/[a-z]/.test(pw)&&/[A-Z]/.test(pw),number:/\d/.test(pw),symbol:/[^A-Za-z0-9]/.test(pw)};
+ var classes=[/[a-z]/,/[A-Z]/,/\d/,/[^A-Za-z0-9]/].filter(function(r){return r.test(pw)}).length;
+ var base=pw.toLowerCase().replace(/[^a-z]+$/,'').replace(/^[^a-z]+/,'');
+ var common=pw.length>0&&(PW_COMMON.indexOf(base)>-1||/^(\d)\1+$/.test(pw)||/^(0?123456789?0?|987654321)$/.test(pw));
+ var allMet=rules.length&&rules.case&&rules.number&&rules.symbol;
+ var fill=0;
+ if(pw.length){
+  fill=(Math.min(pw.length,14)/14)*0.55+Math.max(0,classes-1)*0.12+(rules.length?0.09:0);
+  if(allMet)fill=1;
+  fill=Math.max(0.07,Math.min(1,fill));
+  if(common)fill=Math.min(fill,0.1);
+ }
+ var level=!pw.length?0:common?0:allMet?4:fill<0.25?0:fill<0.45?1:fill<0.68?2:3;
+ return{fill:fill,level:level,rules:rules,common:common};
+}
+var PW_LABELS=['Bahut kamzor','Kamzor','Theek hai','Achha hai','Mazboot 💪'];
+var PW_CRACK=['ye turant toot sakta hai','todne me lagbhag 2 minute','todne me lagbhag 5 ghante','todne me lagbhag 9 mahine','todna lagbhag namumkin'];
+function pwMeterHtml(){
+ return '<div class="pw-meter" id="pwMeter"><div class="pw-tube">'
+ +[0,1,2,3].map(function(i){return '<div class="pw-seg" id="pwSeg'+i+'"></div>'}).join('')
+ +'</div><div class="pw-head"><span class="pw-label" id="pwLabel">Password ki taakat</span><span class="pw-crack" id="pwCrack">type karte hi yahan dikhegi</span></div>'
+ +'<div class="pw-rules">'
+ +'<span class="pw-rule" id="pwRule-length"><span class="tick">✓</span>12+ akshar</span>'
+ +'<span class="pw-rule" id="pwRule-case"><span class="tick">✓</span>Aa bada + chhota</span>'
+ +'<span class="pw-rule" id="pwRule-number"><span class="tick">✓</span>0–9 number</span>'
+ +'<span class="pw-rule" id="pwRule-symbol"><span class="tick">✓</span>#$&amp; symbol</span>'
+ +'</div><div class="pw-warn" id="pwWarn">⚠️ Ye password bahut aam hai — log sabse pehle yahi try karte hain. Kuch alag rakho, jaise apni pasand ke 3 shabd jod kar.</div>'
+ +'<button type="button" class="pw-suggest" onclick="suggestPass()">✨ Mere liye mazboot password banao</button></div>';
+}
+function pwPaint(){
+ var inp=document.getElementById('auPass');if(!inp)return;
+ var s=pwStrength(inp.value);
+ var lit=inp.value?Math.max(1,Math.round(s.fill*4)):0;
+ for(var i=0;i<4;i++){
+  var seg=document.getElementById('pwSeg'+i);if(!seg)continue;
+  seg.className='pw-seg'+(i<lit?' lit s'+s.level:'');
+ }
+ var lab=document.getElementById('pwLabel'),cr=document.getElementById('pwCrack');
+ if(lab){lab.textContent=inp.value?PW_LABELS[s.level]:'Password ki taakat';lab.style.color=['#fda4af','#fcd34d','#fcd34d','#67e8f9','#6ee7b7'][s.level]}
+ if(cr)cr.textContent=inp.value?PW_CRACK[s.level]:'type karte hi yahan dikhegi';
+ ['length','case','number','symbol'].forEach(function(k){
+  var el=document.getElementById('pwRule-'+k);
+  if(el)el.classList.toggle('met',!!s.rules[k]);
+ });
+ var warn=document.getElementById('pwWarn');
+ if(warn)warn.classList.toggle('show',s.common);
+}
+function suggestPass(){
+ var lower='abcdefghijkmnopqrstuvwxyz',upper='ABCDEFGHJKLMNPQRSTUVWXYZ',digit='23456789';
+ function pick(str){var a=new Uint32Array(1);crypto.getRandomValues(a);return str[Math.floor((a[0]/4294967296)*str.length)]}
+ var groups=[];
+ for(var g=0;g<3;g++){var w='';for(var i=0;i<5;i++)w+=pick(lower);groups.push(w.split(''))}
+ var slots=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14];
+ function take(){var a=new Uint32Array(1);crypto.getRandomValues(a);return slots.splice(Math.floor((a[0]/4294967296)*slots.length),1)[0]}
+ var up=take(),dg=take();
+ groups.forEach(function(gr,gi){gr.forEach(function(ch,i){
+  if(gi*5+i===up)gr[i]=pick(upper);
+  if(gi*5+i===dg)gr[i]=pick(digit);
+ })});
+ var inp=document.getElementById('auPass');if(!inp)return;
+ inp.value=groups.map(function(gr){return gr.join('')}).join('-')+'#';
+ inp.type='text';
+ var tgl=inp.parentNode.querySelector('.pass-toggle');if(tgl)tgl.textContent='Chhupao';
+ pwPaint();
+ toast('Mazboot password ban gaya ✨ Ise kahin surakshit likh lo');
+}
+/* Twofold OTP paint: bhare box ink ho jate hain, aadha code = dash chamakta hai */
+function otpPaint(){
+ var row=document.getElementById('otpRow');if(!row)return;
+ var code=otpCode(),first=0,second=0;
+ for(var i=0;i<6;i++){
+  var el=document.getElementById('otp'+i);
+  if(el){el.classList.toggle('filled',!!el.value);if(el.value){if(i<3)first++;else second++}}
+ }
+ row.classList.toggle('half1',first===3);
+ row.classList.toggle('half2',second===3);
+ var seam=document.getElementById('otpSeamFill');
+ if(seam)seam.style.width=(code.length/6*100)+'%';
+}
+function otpShake(){
+ var row=document.getElementById('otpRow');if(!row)return;
+ row.classList.remove('shake','ok');row.classList.add('err');
+ void row.offsetWidth;row.classList.add('shake');
+}
 function renderAuth(){
  var box=document.getElementById('authBox');if(!box)return;
  if(AUTH.user){
@@ -1000,7 +1239,8 @@ function renderAuth(){
   return;
  }
  var m=AUTH.method,signup=AUTH.mode==='signup';
- var html='<div class="auth-card">'
+ var html='<div class="auth-card"><div class="auth-glow g1"></div><div class="auth-glow g2"></div>'
+ +((signup||m==='verify')?authStepsHtml():'')
  +'<div class="auth-tabs" role="tablist"><button class="'+(!signup?'on':'')+'" onclick="setAuthMode(\'login\')">Login</button><button class="'+(signup?'on':'')+'" onclick="setAuthMode(\'signup\')">Naya Account</button></div>'
  +'<label>Tareeka chuno</label><div class="method-grid">'
  +'<button class="method-btn'+(m==='emailOtp'?' on':'')+'" onclick="setAuthMethod(\'emailOtp\')"><span class="mi">📧</span>Email OTP<small>Email par 6-digit code</small></button>'
@@ -1019,7 +1259,8 @@ function renderAuth(){
  }else{
   html+='<form onsubmit="return authSubmit(event)" novalidate>';
   if(signup){
-   html+='<div class="field"><label>Tumhara Naam *</label><input id="auName" class="auth-input" placeholder="Jaise: Aarav Patel" autocomplete="name" value="'+esc(AUTH.name)+'"></div>'
+   html+=signupPreviewHtml()
+   +'<div class="field"><label>Tumhara Naam *</label><input id="auName" class="auth-input" placeholder="Jaise: Aarav Patel" autocomplete="name" value="'+esc(AUTH.name)+'" oninput="updSignupPreview()"></div>'
    +'<div class="field"><label>Tum kaun ho? *</label><div class="role-grid">'
    +'<button type="button" class="role-btn'+(AUTH.role==='student'?' on':'')+'" onclick="setAuthRole(\'student\')"><span class="ri">🎓</span><b>Student</b><span>Skill seekhna hai, career banana hai</span></button>'
    +'<button type="button" class="role-btn'+(AUTH.role==='creator'?' on':'')+'" onclick="setAuthRole(\'creator\')"><span class="ri">🎥</span><b>Creator</b><span>Apni video dalni hai, views par payment</span></button>'
@@ -1030,8 +1271,8 @@ function renderAuth(){
    +'<p class="tiny" style="margin-top:7px">Is email par 6-digit OTP aayega. Password yaad rakhne ki tension nahi.</p></div>';
   }else{
    html+='<div class="field"><label>Email *</label><input id="auEmail" class="auth-input" type="email" placeholder="name@example.com" autocomplete="email" value="'+esc(AUTH.identifier)+'"></div>'
-   +'<div class="field"><label>Password *</label><div class="pass-wrap"><input id="auPass" class="auth-input" type="password" placeholder="'+(signup?'Kam se kam 6 akshar ka password banao':'Apna password dalo')+'" autocomplete="'+(signup?'new-password':'current-password')+'"><button type="button" class="pass-toggle" onclick="togglePass(this)">Dikhao</button></div>'
-   +(signup?'<p class="tiny" style="margin-top:7px">Password kisi ke saath share mat karo. NEXORA team bhi kabhi nahi maangegi.</p>':'')+'</div>';
+   +'<div class="field"><label>Password *</label><div class="pass-wrap"><input id="auPass" class="auth-input" type="password" placeholder="'+(signup?'Kam se kam 6 akshar ka password banao':'Apna password dalo')+'" autocomplete="'+(signup?'new-password':'current-password')+'"'+(signup?' oninput="pwPaint()"':'')+'><button type="button" class="pass-toggle" onclick="togglePass(this)">Dikhao</button></div>'
+   +(signup?pwMeterHtml()+'<p class="tiny" style="margin-top:9px">Password kisi ke saath share mat karo. NEXORA team bhi kabhi nahi maangegi.</p>':'')+'</div>';
   }
   html+='<div id="auStatus"></div>'
   +'<button class="btn btn-p big-btn" type="submit" id="auBtn">'
@@ -1056,9 +1297,9 @@ function authVerifyHtml(){
  +'<h3 class="sora" style="font-size:1.3rem;margin-top:10px">OTP dalo</h3>'
  +'<p class="mut small" style="line-height:1.65">6-digit code <b style="color:#fff">'+esc(dest)+'</b> par bheja gaya hai.<br>Code kisi ko mat batao — NEXORA team bhi kabhi nahi maangegi.</p></div>'
  +'<form onsubmit="return authVerify(event)" novalidate style="margin-top:16px">'
- +'<label style="text-align:center">6-digit OTP</label><div class="otp-row">'
- +[0,1,2,3,4,5].map(function(i){return '<input class="otp-box" id="otp'+i+'" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="'+(i===0?'one-time-code':'off')+'" maxlength="1" aria-label="OTP digit '+(i+1)+'" oninput="otpInput(this,'+i+')" onkeydown="otpKey(event,'+i+')" onpaste="otpPaste(event)" onfocus="this.select()">'}).join('')
- +'</div><div id="auStatus"></div>'
+ +'<label style="text-align:center">6-digit OTP</label><div class="otp-row" id="otpRow">'
+ +[0,1,2,3,4,5].map(function(i){return (i===3?'<span class="otp-dash" aria-hidden="true">·</span>':'')+'<input class="otp-box" id="otp'+i+'" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="'+(i===0?'one-time-code':'off')+'" maxlength="1" aria-label="OTP digit '+(i+1)+'" oninput="otpInput(this,'+i+')" onkeydown="otpKey(event,'+i+')" onpaste="otpPaste(event)" onfocus="this.select()">'}).join('')
+ +'</div><div class="otp-seam" aria-hidden="true"><i id="otpSeamFill"></i></div><div id="auStatus"></div>'
  +'<button class="btn btn-p big-btn" type="submit" id="auBtn" style="margin-top:14px">✅ OTP Check Karke Login Karo</button></form>'
  +'<div class="auth-links"><button id="resendBtn" onclick="authResend()">OTP dobara bhejo</button><button onclick="authBack()">← Email badlo</button></div>';
 }
@@ -1155,20 +1396,23 @@ function otpInput(el,i){
  if(v.length>1){ /* paste ya autofill se poora code ek box me aa gaya — sab boxes me baant do */
   for(var j=0;j<6;j++){var b=document.getElementById('otp'+j);if(b)b.value=v[j]||''}
   var f=document.getElementById('otp'+Math.min(v.length,5));if(f)f.focus();
+  otpPaint();
   if(otpCode().length===6)authVerify(null);
   return;
  }
  el.value=v;
+ otpPaint();
  if(el.value&&i<5){var n=document.getElementById('otp'+(i+1));if(n)n.focus()}
  if(otpCode().length===6)authVerify(null);
 }
 function otpKey(e,i){
- if(e.key==='Backspace'&&!e.target.value&&i>0){var p=document.getElementById('otp'+(i-1));if(p){p.focus();p.value=''}}
+ if(e.key==='Backspace'&&!e.target.value&&i>0){var p=document.getElementById('otp'+(i-1));if(p){p.focus();p.value='';otpPaint()}}
 }
 function otpPaste(e){
  e.preventDefault();
  var text=((e.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,6);
  for(var i=0;i<6;i++){var el=document.getElementById('otp'+i);if(el)el.value=text[i]||''}
+ otpPaint();
  if(text.length===6)authVerify(null);
 }
 function authVerify(e){
@@ -1180,9 +1424,12 @@ function authVerify(e){
  authBusy(true,'OTP check ho raha hai…');
  var payload={email:AUTH.identifier,token:code,type:'email'};
  client.auth.verifyOtp(payload).then(function(res){
-  if(res.error){authBusy(false,'✅ OTP Check Karke Login Karo');authStatus('bad',friendlyAuthError(res.error));return}
-  authSuccess();
- }).catch(function(err){authBusy(false,'✅ OTP Check Karke Login Karo');authStatus('bad',friendlyAuthError(err))});
+  if(res.error){authBusy(false,'✅ OTP Check Karke Login Karo');otpShake();authStatus('bad',friendlyAuthError(res.error));return}
+  var row=document.getElementById('otpRow');
+  if(row){row.classList.remove('err');row.classList.add('ok')}
+  authStatus('ok','✅ OTP sahi hai! NEXORA khul raha hai…');
+  setTimeout(authSuccess,650);
+ }).catch(function(err){authBusy(false,'✅ OTP Check Karke Login Karo');otpShake();authStatus('bad',friendlyAuthError(err))});
  return false;
 }
 function authResend(){
@@ -1312,7 +1559,7 @@ function loadMyVideos(){
     +'<div style="flex:1;min-width:180px"><b>'+esc(r.title||'Video')+'</b>'
     +'<p class="small mut" style="margin:3px 0">'+esc(r.category||'')+' • '+(labels[r.status]||esc(r.status||'pending'))+'</p>'
     +'<p class="tiny">Views: '+(Number(r.views)||0).toLocaleString('en-IN')+' • Payout baki: ₹'+(Number(r.payout_due)||0).toLocaleString('en-IN')+'</p>'
-    +(vid?'<a class="small" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener noreferrer">YouTube par dekho ↗</a>':'')
+    +(r.video_url?'<a class="small" href="'+esc(r.video_url)+'" target="_blank" rel="noopener">YouTube par dekho ↗</a>':'')
     +'</div></div>';
    }).join('');
   }).catch(function(){
