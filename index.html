@@ -423,7 +423,7 @@ function filterVideos(el,skillId){var chips=el.parentNode.children;for(var i=0;i
  else{var s=SKILLS.filter(function(x){return x.id===skillId})[0];grid.innerHTML=skillVideosHtml(skillId,s?s.name:'')}}
 
 var saved={}, doneChecks={}, current='home';
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(function(){t.classList.remove('on')},2800)}
 function bookmarkBtn(key){return '<button class="bookmark'+(saved[key]?' saved':'')+'" onclick="toggleSave(\''+key+'\',this)">'+(saved[key]?'★ Saved':'☆ Save')+'</button>'}
 function toggleSave(k,el){saved[k]=!saved[k];el.classList.toggle('saved',saved[k]);el.textContent=saved[k]?'★ Saved':'☆ Save';toast(saved[k]?'Saved! Dashboard mein dikhega.':'Removed from saved.')}
@@ -935,71 +935,10 @@ function sendContact(e){e.preventDefault();var name=gv('cName'),msg=gv('cMsg');
  if(!name||msg.length<10){toast('Form mein kuch adhura hai — laal message dekho.');return false}
  var text='Namaste NEXORA, main '+name+'.\nTopic: '+document.getElementById('cTopic').value+'\n\n'+msg;
  var a=document.createElement('a');a.href='mailto:'+SUPPORT_EMAIL+'?subject='+encodeURIComponent('NEXORA Contact — '+document.getElementById('cTopic').value)+'&body='+encodeURIComponent(text);document.body.appendChild(a);a.click();a.remove();toast('Email app khul raha hai — wahan Send dabao ✅');return false}
-/* ============================================================
-   NEXORA LOGIN SYSTEM — Email OTP + Password
-   Backend: Supabase Auth (owner ka apna project)
-
-   ★ OWNER KE LIYE SETUP (live OTP ke liye ye zaroori hai) ★
-   1. Supabase Dashboard → Project Settings → API →
-      "anon public" key copy karke neeche SUPABASE_CONFIG.anonKey
-      mein dalo. (Service-role / secret key yahan KABHI mat dalo.)
-   2. Authentication → Providers → Email ON karo.
-      Email OTP ke 6-digit code ke liye: Authentication →
-      Email Templates → "Magic Link" template mein
-      {{ .Token }} likho, taaki email mein code aaye
-      (sirf link nahi).
-   3. Authentication → URL Configuration mein website ka
-      address (Site URL + Redirect URLs) add karo, taaki
-      email confirm / password reset link sahi jagah khule.
-   4. Dashboard ki "Meri Videos + Payout" ke liye Supabase
-      SQL Editor mein ye table banao (RLS ke saath):
-
-      create table public.creator_videos (
-        id uuid primary key default gen_random_uuid(),
-        user_id uuid not null references auth.users(id),
-        creator_name text,
-        title text not null,
-        video_url text not null,
-        category text,
-        status text not null default 'pending',
-        views bigint not null default 0,
-        payout_due numeric not null default 0,
-        created_at timestamptz not null default now()
-      );
-      alter table public.creator_videos enable row level security;
-      create policy "apni video dekho" on public.creator_videos
-        for select using (auth.uid() = user_id);
-      create policy "apni video dalo" on public.creator_videos
-        for insert with check (auth.uid() = user_id);
-
-   5. Login wale users owner panel me dikhne ke liye profiles
-      table banao. Login par (OTP / password / pehle se login
-      session) website khud syncMyProfile se profile save/update
-      karti hai — id, email, full_name, user_type, last_login_at:
-
-      create table public.profiles (
-        id uuid primary key references auth.users(id),
-        email text,
-        full_name text,
-        user_type text not null default 'student',
-        last_login_at timestamptz,
-        created_at timestamptz not null default now()
-      );
-      alter table public.profiles enable row level security;
-      create policy "apni profile dekho" on public.profiles
-        for select using (auth.uid() = id);
-      create policy "apni profile dalo" on public.profiles
-        for insert with check (auth.uid() = id);
-      create policy "apni profile badlo" on public.profiles
-        for update using (auth.uid() = id) with check (auth.uid() = id);
-
-   Jab tak anon key nahi dali jati, page saaf batata hai ki
-   login setup chal raha hai — koi jhootha "OTP bhej diya"
-   ya "login ho gaya" nahi dikhaya jata.
-   ============================================================ */
+/* NEXORA LOGIN SYSTEM - Email OTP + Password (Supabase Auth) */
 var SUPABASE_CONFIG={
  url:'https://wdwxeoleyeeaetzejemd.supabase.co',
- anonKey:'sb_publishable_vvMRn6RIiaBXKTkcRN0ERQ_VRIo3Gv5' /* ← OWNER: Supabase Dashboard → Settings → API se "anon public" key yahan dalo */
+ anonKey:'sb_publishable_vvMRn6RIiaBXKTkcRN0ERQ_VRIo3Gv5'
 };
 function authConfigured(){
  var k=String(SUPABASE_CONFIG.anonKey||'').trim();
@@ -1373,7 +1312,7 @@ function loadMyVideos(){
     +'<div style="flex:1;min-width:180px"><b>'+esc(r.title||'Video')+'</b>'
     +'<p class="small mut" style="margin:3px 0">'+esc(r.category||'')+' • '+(labels[r.status]||esc(r.status||'pending'))+'</p>'
     +'<p class="tiny">Views: '+(Number(r.views)||0).toLocaleString('en-IN')+' • Payout baki: ₹'+(Number(r.payout_due)||0).toLocaleString('en-IN')+'</p>'
-    +(r.video_url?'<a class="small" href="'+esc(r.video_url)+'" target="_blank" rel="noopener">YouTube par dekho ↗</a>':'')
+    +(vid?'<a class="small" href="https://www.youtube.com/watch?v='+vid+'" target="_blank" rel="noopener noreferrer">YouTube par dekho ↗</a>':'')
     +'</div></div>';
    }).join('');
   }).catch(function(){
