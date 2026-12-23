@@ -1192,17 +1192,11 @@ if(!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY){
 }else if(/service_role|sb_secret_/.test(String(CFG.SUPABASE_ANON_KEY))){
   configError = "A secret / service-role key was pasted into CREOVANTA_CONFIG. Remove it immediately, rotate it in Supabase, and use only the publishable (anon) key in frontend code.";
 }
-/* ---------- email confirmation return handling ----------
-   Signup/resend pass emailRedirectTo = this page's own URL (no hash), so
-   the confirmation link returns here instead of Supabase's default Site
-   URL (http://localhost:3000 until the owner changes it in Supabase →
-   Authentication → URL Configuration, where this URL must also be added
-   under Redirect URLs or Supabase ignores emailRedirectTo).
-   An expired/used link returns with #error=...&error_code=otp_expired —
-   capture it, clear it from the address bar, and show a resend option.
-   A valid link returns with #access_token=... — leave that hash in place
-   for Supabase's detectSessionInUrl, then send the user to the dashboard. */
-function authRedirectUrl(){ return location.protocol + "//" + location.host + location.pathname; }
+/* ---------- legacy email-link return handling ----------
+   Login/signup ab sirf email OTP (6-digit code) se hota hai — koi
+   mail-confirmation link nahi bheja jata. Ye hissa sirf purane
+   confirmation links ke liye hai: valid purana link session bana de
+   to dashboard bhej do, expire ho gaya ho to OTP login dikha do. */
 var authReturn = (function(){
   var out = { error:"", errorCode:"", errorDescription:"", hasSessionTokens:false };
   try{
@@ -1458,7 +1452,7 @@ function route(){
   return notFound();
 }
 window.addEventListener("hashchange", function(){
-  /* A confirmation link pasted into an already-open tab: reload so the
+  /* A legacy email link pasted into an already-open tab: reload so the
      auth-return parsing above (and Supabase session detection) runs. */
   if(/^#(error|error_code|access_token)=/.test(location.hash||"")){ location.reload(); return; }
   route();
@@ -1466,21 +1460,21 @@ window.addEventListener("hashchange", function(){
 
 /* ---------- auth views ---------- */
 function viewAuth(mode, q){
-  if(state.user && mode==="login"){ location.hash="#/dashboard"; return; }
+  if(state.user){ location.hash="#/dashboard"; return; }
   if(q.plan) state.pendingPlan = q.plan;
   var isSignup = mode==="signup";
-  var expiredNotice = authReturn.error ?
-    '<div class="alert alert-warn" role="alert"><strong>Confirmation link expire ho gaya hai.</strong> '+
-    'Ye link purana ho gaya hai ya pehle use ho chuka hai, isliye email confirm nahi hua. '+
-    'Neeche apna email daal kar <strong>naya confirmation email</strong> mangwa lo, phir sirf naye link par click karo.'+
-    '<br><span style="opacity:.85">This confirmation link has expired or was already used — request a fresh one below.</span></div>' : "";
+  var linkNotice = authReturn.error ?
+    '<div class="alert alert-warn" role="alert"><strong>Purana link expire ho gaya hai.</strong> '+
+    'CREOVANTA par ab mail-confirm link nahi hota — sirf <strong>email OTP</strong> se login hota hai. '+
+    'Neeche apna email daalo, 6-digit OTP aayega, wahi code daal kar login kar lo.</div>' : "";
   root.innerHTML =
     '<div class="auth-wrap">' +
     head(isSignup?"Create your store":"Welcome back",
          isSignup?'Start selling on <span class="grad-text">CREOVANTA</span>':'Log in to <span class="grad-text">CREOVANTA</span>',
-         isSignup?"Build. Monetize. Grow. — your storefront, products and dashboard in one account.":"Your dashboard, products, customers and library are waiting.") +
+         isSignup?"Build. Monetize. Grow. — email par 6-digit OTP aayega, koi password ya confirmation link nahi."
+                 :"Email par 6-digit OTP aayega — koi password nahi, bas code daalo aur login kar lo.") +
     (configured?"":notConfigured()) +
-    expiredNotice +
+    linkNotice +
     (configured && state.dbError ? errBox(state.dbError) : "") +
     (state.pendingPlan?'<div class="alert alert-info">Plan selected: <strong>'+esc(state.pendingPlan)+'</strong>. Account banne ke baad Dashboard → Upgrade / Plans se Razorpay payment karke ye plan activate kar sakte ho.</div>':"") +
     '<div id="authMsg"></div>' +
@@ -1489,115 +1483,132 @@ function viewAuth(mode, q){
         '<div class="field"><label for="fName">Your name</label><input id="fName" autocomplete="name" placeholder="e.g. Samu Creator" required></div>'+
         '<div class="field"><label for="fHandle">Store handle</label><input id="fHandle" autocomplete="off" placeholder="e.g. samu" required>'+
         '<p class="hint">Your public storefront link will be this page + <strong>#/store/yourhandle</strong>. 3–30 letters, numbers, - or _.</p></div>' : "") +
-      '<div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" required></div>' +
-      '<div class="field"><label for="fPass">Password</label><input id="fPass" type="password" autocomplete="'+(isSignup?"new-password":"current-password")+'" placeholder="Minimum 8 characters" required></div>' +
-      '<button class="btn btn-primary" type="submit" id="authBtn" style="width:100%"'+(configured?"":" disabled")+'>'+(isSignup?"Create account":"Log in")+' <span class="arr">→</span></button>' +
+      '<div class="field"><label for="fEmail">Email</label><input id="fEmail" type="email" autocomplete="email" placeholder="you@example.com" required>'+
+      '<p class="hint">Is email par 6-digit OTP bheja jayega.</p></div>' +
+      '<button class="btn btn-primary" type="submit" id="authBtn" style="width:100%"'+(configured?"":" disabled")+'>OTP bhejo <span class="arr">→</span></button>' +
       '<p style="text-align:center;color:var(--muted);margin-top:18px">'+
         (isSignup?'Already have an account? <a href="#/login" style="color:var(--cyan);font-weight:800">Log in</a>'
                  :'New to CREOVANTA? <a href="#/signup" style="color:var(--cyan);font-weight:800">Create your store</a>') +
       '</p></form>' +
-    '<div class="app-card glass" id="resendBox" style="margin-top:18px"'+(authReturn.error?"":" hidden")+'>' +
-      '<h3 style="margin-bottom:8px">Confirmation email dobara bhejo</h3>' +
-      '<p style="color:var(--muted);margin-bottom:16px">Link expire ho gaya ya email nahi aaya? Apna signup wala email daalo — naya confirmation link bhej diya jayega. Spam / Promotions folder bhi check karna.</p>' +
-      '<div id="resendMsg"></div>' +
-      '<div class="field"><label for="resendEmail">Email</label><input id="resendEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>' +
-      '<button class="btn btn-ghost" type="button" id="resendBtn" style="width:100%"'+(configured?"":" disabled")+'>Resend confirmation email</button>' +
-    '</div></div>';
-  function showResend(email, note){
-    var box=document.getElementById("resendBox"); if(!box) return;
-    box.hidden=false;
-    var inp=document.getElementById("resendEmail");
-    if(email && inp && !inp.value) inp.value=email;
-    if(note) document.getElementById("resendMsg").innerHTML='<div class="alert alert-info">'+esc(note)+'</div>';
-    box.scrollIntoView({block:"center"});
+    '<form class="app-card glass" id="otpForm" novalidate hidden>' +
+      '<h3 style="margin-bottom:8px">OTP daalo</h3>' +
+      '<p style="color:var(--muted);margin-bottom:16px" id="otpSentTo"></p>' +
+      '<div class="field"><label for="fOtp">6-digit OTP</label>'+
+      '<input id="fOtp" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••" '+
+      'style="text-align:center;font-size:1.35rem;font-weight:800;letter-spacing:.4em" required></div>' +
+      '<button class="btn btn-primary" type="submit" id="otpBtn" style="width:100%"'+(configured?"":" disabled")+'>'+(isSignup?"OTP verify karke account banao":"OTP verify karke log in karo")+' <span class="arr">→</span></button>' +
+      '<button class="btn btn-ghost" type="button" id="resendOtpBtn" style="width:100%;margin-top:12px"'+(configured?"":" disabled")+'>OTP dobara bhejo</button>' +
+      '<p style="text-align:center;color:var(--muted);margin-top:16px">Galat email daal diya? '+
+      '<a href="#" id="changeEmail" style="color:var(--cyan);font-weight:800">Email badlo</a></p>' +
+    '</form></div>';
+  var msg=document.getElementById("authMsg");
+  var otpEmail="", otpName="", otpHandle="", cooldownTimer=null;
+  function fail(t){ msg.innerHTML=errBox(t); }
+  function startCooldown(){
+    var btn=document.getElementById("resendOtpBtn"); if(!btn) return;
+    var left=30;
+    btn.disabled=true; btn.textContent="OTP dobara bhejo ("+left+"s)";
+    clearInterval(cooldownTimer);
+    cooldownTimer=setInterval(function(){
+      left--;
+      if(left<=0){ clearInterval(cooldownTimer); btn.disabled=false; btn.textContent="OTP dobara bhejo"; }
+      else btn.textContent="OTP dobara bhejo ("+left+"s)";
+    },1000);
   }
-  var resendBtn=document.getElementById("resendBtn");
-  if(resendBtn) resendBtn.addEventListener("click", function(){
-    var rmsg=document.getElementById("resendMsg");
-    var remail=document.getElementById("resendEmail").value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(remail)){ rmsg.innerHTML=errBox("Sahi email daalo, phir resend karo."); return; }
-    if(!sb){ rmsg.innerHTML=errBox("Service abhi available nahi hai — thodi der baad phir try karo."); return; }
-    setBusy(resendBtn,true,"Bhej raha hai…");
-    rmsg.innerHTML="";
-    sb.auth.resend({type:"signup",email:remail,options:{emailRedirectTo:authRedirectUrl()}})
+  function sendOtp(btn){
+    if(!sb) return fail("Service abhi available nahi hai — thodi der baad phir try karo.");
+    setBusy(btn,true,"OTP bhej raha hai…");
+    msg.innerHTML="";
+    var opts={ shouldCreateUser:isSignup };
+    if(isSignup) opts.data={ display_name:otpName, handle:otpHandle };
+    sb.auth.signInWithOtp({ email:otpEmail, options:opts })
       .then(function(r){
-        setBusy(resendBtn,false);
         if(r.error) throw r.error;
-        authReturn.error=""; authReturn.errorCode=""; authReturn.errorDescription="";
-        rmsg.innerHTML='<div class="alert alert-ok"><strong>Resend request bhej di gayi.</strong> Agar ye email abhi confirm pending hai, to naya confirmation link <strong>'+esc(remail)+'</strong> par aayega (spam bhi check karo). Sirf sabse naye link par click karna — purane links kaam nahi karenge.</div>';
+        setBusy(btn,false);
+        document.getElementById("authForm").hidden=true;
+        document.getElementById("otpForm").hidden=false;
+        document.getElementById("otpSentTo").innerHTML=
+          'OTP <strong style="color:#fff">'+esc(otpEmail)+'</strong> par bheja gaya hai. Inbox / Spam / Promotions check karo — code kuch minute me expire ho jata hai.';
+        msg.innerHTML='<div class="alert alert-ok"><strong>OTP bhej diya gaya hai.</strong> Email me aaya 6-digit code neeche daalo.</div>';
+        startCooldown();
+        var inp=document.getElementById("fOtp"); if(inp) inp.focus();
       })
       .catch(function(e){
-        setBusy(resendBtn,false);
-        rmsg.innerHTML=errBox("Resend nahi ho paya: "+dbErrorMsg(e,"Please thodi der baad phir try karo."));
+        setBusy(btn,false);
+        var m=String((e&&e.message)||e||"");
+        if(!isSignup && /signups not allowed|user not found|not found/i.test(m)){
+          fail("Is email se account nahi hai. Pehle 'Create your store' se signup karo — OTP wahi se aayega.");
+        }else if(/rate|too many|security purposes|after \d+ seconds/i.test(m)){
+          fail("Thoda ruko — naya OTP bhejne se pehle kuch seconds wait karo, phir try karo.");
+        }else fail(dbErrorMsg(e,"OTP nahi bheja ja saka. Please phir try karo."));
       });
-  });
+  }
   document.getElementById("authForm").addEventListener("submit", function(ev){
     ev.preventDefault();
-    var msg=document.getElementById("authMsg"), btn=document.getElementById("authBtn");
-    var email=document.getElementById("fEmail").value.trim();
-    var pass=document.getElementById("fPass").value;
-    function fail(t){ msg.innerHTML=errBox(t); }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail("Please enter a valid email address.");
-    if(pass.length<8) return fail("Password must be at least 8 characters.");
-    if(!sb) return fail("Service abhi available nahi hai — thodi der baad phir try karo.");
-    setBusy(btn,true,isSignup?"Creating account…":"Logging in…");
-    msg.innerHTML="";
+    otpEmail=document.getElementById("fEmail").value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(otpEmail)) return fail("Please enter a valid email address.");
     if(isSignup){
-      var name=document.getElementById("fName").value.trim();
-      var handle=document.getElementById("fHandle").value.trim().toLowerCase();
-      if(!name){ setBusy(btn,false); return fail("Please enter your name."); }
-      if(!validHandle(handle)){ setBusy(btn,false); return fail("Handle must be 3–30 characters: lowercase letters, numbers, - or _."); }
-      sb.auth.signUp({email:email,password:pass,options:{emailRedirectTo:authRedirectUrl(),data:{display_name:name,handle:handle}}})
-        .then(function(r){
-          if(r.error) throw r.error;
-          if(r.data && r.data.session){
-            state.user=r.data.session.user;
-            return ensureProfileAndStore(name,handle).then(function(){
-              updateNav(); toast("Welcome to CREOVANTA");
-              location.hash=needsOnboarding()?"#/onboarding":"#/dashboard";
-            }).catch(function(e){
-              updateNav(); setBusy(btn,false);
-              msg.innerHTML='<div class="alert alert-warn"><strong>Your login account was created, but your creator profile/store could not be saved.</strong> '+
-                esc(dbErrorMsg(e))+' Please log in again and complete Profile + My Store in the dashboard.</div>';
-            });
-          }
-          setBusy(btn,false);
-          if(r.data && r.data.user && Array.isArray(r.data.user.identities) && r.data.user.identities.length===0){
-            msg.innerHTML='<div class="alert alert-warn"><strong>Ye email pehle se registered hai.</strong> Agar account confirm ho chuka hai to log in karo. Confirmation pending hai to neeche se naya confirmation email mangwa lo.</div>';
-            showResend(email,"Ye email pehle se registered hai — confirmation pending ho to yahan se naya link mangwa lo.");
-            return;
-          }
-          msg.innerHTML='<div class="alert alert-ok"><strong>Account ban gaya.</strong> Confirmation email <strong>'+esc(email)+'</strong> par bheja gaya hai — us link par click karo, wo tumhe wapas isi CREOVANTA page par layega aur email confirm ho jayega. Link expire ho jaye to neeche se naya mangwa lena. (Agar Supabase me email confirmation off hai, to seedha log in kar lo.)</div>';
-          showResend(email,"Confirmation email bhej diya gaya hai — pehle inbox check karo. Naya link sirf tab mangwao jab purana expire ho jaye ya na mile.");
-        })
-        .catch(function(e){
-          setBusy(btn,false);
-          var m=String((e&&e.message)||e||"");
-          if(/already registered|already exists/i.test(m)){
-            msg.innerHTML='<div class="alert alert-warn"><strong>Ye email pehle se registered hai.</strong> Agar account confirm ho chuka hai to log in karo. Confirmation pending hai to neeche se naya confirmation email mangwa lo.</div>';
-            showResend(email,"Ye email pehle se registered hai — confirmation pending ho to yahan se naya link mangwa lo.");
-          }else fail(dbErrorMsg(e,"Signup failed. Please try again."));
-        });
-    }else{
-      sb.auth.signInWithPassword({email:email,password:pass})
-        .then(function(r){
-          if(r.error) throw r.error;
-          state.user=r.data.user;
-          return loadProfile();
-        })
-        .then(function(){ authReturn.error=""; updateNav(); toast("Logged in"); var dest = needsOnboarding() ? "#/onboarding" : "#/dashboard";
-          if(q.next && /^#\/[a-z]/.test(q.next) && q.next.indexOf("//")!==2 &&
-             (isAdminUser() || !/^#\/(admin|setup)(\?|$)/.test(q.next))) dest = q.next;
-          location.hash = dest; })
-        .catch(function(e){
-          setBusy(btn,false);
-          var m=String((e&&e.message)||e||"");
-          if(/email not confirmed|not confirmed/i.test(m) || (e&&e.code==="email_not_confirmed")){
-            msg.innerHTML='<div class="alert alert-warn"><strong>Email abhi confirm nahi hua hai.</strong> Pehle confirmation link par click karo. Link expire ho gaya hai ya nahi mila, to neeche se naya confirmation email mangwa lo.</div>';
-            showResend(email,"Email abhi confirm nahi hua hai — yahan se naya confirmation link mangwa lo.");
-          }else fail(dbErrorMsg(e,"Login failed. Check your email and password."));
-        });
+      otpName=document.getElementById("fName").value.trim();
+      otpHandle=document.getElementById("fHandle").value.trim().toLowerCase();
+      if(!otpName) return fail("Please enter your name.");
+      if(!validHandle(otpHandle)) return fail("Handle must be 3–30 characters: lowercase letters, numbers, - or _.");
     }
+    sendOtp(document.getElementById("authBtn"));
+  });
+  document.getElementById("resendOtpBtn").addEventListener("click", function(){
+    sendOtp(document.getElementById("resendOtpBtn"));
+  });
+  document.getElementById("changeEmail").addEventListener("click", function(ev){
+    ev.preventDefault();
+    clearInterval(cooldownTimer);
+    document.getElementById("otpForm").hidden=true;
+    document.getElementById("authForm").hidden=false;
+    msg.innerHTML="";
+    var inp=document.getElementById("fEmail"); if(inp) inp.focus();
+  });
+  document.getElementById("fOtp").addEventListener("input", function(ev){
+    ev.target.value=ev.target.value.replace(/\D/g,"").slice(0,6);
+  });
+  document.getElementById("otpForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var btn=document.getElementById("otpBtn");
+    var token=document.getElementById("fOtp").value.replace(/\D/g,"");
+    if(token.length!==6) return fail("Email par aaya 6-digit OTP daalo.");
+    if(!sb) return fail("Service abhi available nahi hai — thodi der baad phir try karo.");
+    setBusy(btn,true,"Verify kar raha hai…");
+    msg.innerHTML="";
+    sb.auth.verifyOtp({ email:otpEmail, token:token, type:"email" })
+      .then(function(r){
+        if(r.error) throw r.error;
+        state.user=(r.data && (r.data.user || (r.data.session && r.data.session.user))) || null;
+        return loadProfile();
+      })
+      .then(function(){
+        function finish(){
+          authReturn.error=""; authReturn.errorCode=""; authReturn.errorDescription="";
+          clearInterval(cooldownTimer);
+          updateNav(); toast(isSignup?"Welcome to CREOVANTA":"Logged in");
+          var dest=needsOnboarding() ? "#/onboarding" : "#/dashboard";
+          if(q.next && /^#\/[a-z]/.test(q.next) && q.next.indexOf("//")!==2 &&
+             (isAdminUser() || !/^#\/(admin|setup)(\?|$)/.test(q.next))) dest=q.next;
+          location.hash=dest;
+        }
+        if(isSignup && otpHandle && !state.store &&
+           (!state.profile || !state.profile.handle || state.profile.handle===otpHandle)){
+          ensureProfileAndStore(otpName,otpHandle).then(finish).catch(function(e){
+            updateNav(); setBusy(btn,false);
+            msg.innerHTML='<div class="alert alert-warn"><strong>Login ho gaya, lekin creator profile/store save nahi ho paya.</strong> '+
+              esc(dbErrorMsg(e))+' <a href="#/dashboard" style="color:var(--cyan);font-weight:800">Dashboard kholo</a> aur Profile + My Store complete karo.</div>';
+          });
+        }else finish();
+      })
+      .catch(function(e){
+        setBusy(btn,false);
+        var m=String((e&&e.message)||e||"");
+        if(/expired|invalid|token|otp/i.test(m)){
+          fail("OTP galat hai ya expire ho gaya hai. Sahi code daalo, ya 'OTP dobara bhejo' se naya code mangwa lo.");
+        }else fail(dbErrorMsg(e,"OTP verify nahi ho paya. Please phir try karo."));
+      });
   });
 }
 function doLogout(){
@@ -2009,23 +2020,11 @@ function dashSettings(){
     (state.profile&&state.profile.role==="admin"?'<a class="btn btn-ghost btn-sm" href="#/admin">Admin Panel</a>':"")+
     '<a class="btn btn-ghost btn-sm" href="#/onboarding">Redo onboarding</a></p>'+
     '<p style="color:var(--muted);font-size:.92rem;margin-top:10px"><a href="#/privacy" style="color:var(--cyan);font-weight:700">Privacy</a> · <a href="#/terms" style="color:var(--cyan);font-weight:700">Terms</a> · <a href="#/refund" style="color:var(--cyan);font-weight:700">Refunds</a> · <a href="#/contact" style="color:var(--cyan);font-weight:700">Contact</a></p></div>'+
-    '<form class="app-card glass" id="pwForm"><h3 style="margin-bottom:20px">Change password</h3>'+
-    '<div class="field"><label>New password</label><input id="pwNew" type="password" autocomplete="new-password" placeholder="Minimum 8 characters" required></div>'+
-    '<button class="btn btn-primary" type="submit" id="pwBtn">Update password</button></form>');
+    '<div class="app-card glass"><h3 style="margin-bottom:12px">Login — sirf email OTP</h3>'+
+    '<p style="color:var(--muted)">CREOVANTA par password nahi hota. Har baar login karne par tumhare email par 6-digit OTP aata hai — wahi code daal kar login ho jata hai. Password yaad rakhne ki tension nahi.</p></div>');
   sb.from("subscriptions").select("plan,plan_id,status").eq("user_id",state.user.id).order("created_at",{ascending:false}).limit(1)
     .then(function(r){ var el=document.getElementById("sePlan"); if(el&&r.data&&r.data[0]) el.textContent=(r.data[0].plan||"Free")+" ("+r.data[0].status+")"; })
     .catch(function(){});
-  document.getElementById("pwForm").addEventListener("submit",function(ev){
-    ev.preventDefault();
-    var msg=document.getElementById("seMsg"), btn=document.getElementById("pwBtn");
-    var pw=document.getElementById("pwNew").value;
-    if(pw.length<8){ msg.innerHTML=errBox("Password must be at least 8 characters."); return; }
-    setBusy(btn,true,"Updating…");
-    sb.auth.updateUser({password:pw}).then(function(r){
-      if(r.error) throw r.error;
-      setBusy(btn,false); msg.innerHTML='<div class="alert alert-ok">Password updated.</div>';
-    }).catch(function(e){ setBusy(btn,false); msg.innerHTML=errBox(e.message||"Could not update password."); });
-  });
 }
 
 /* ---------- upgrade / plans & plan payment ----------
@@ -5875,11 +5874,11 @@ function viewSetup(){
     '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px"><button class="btn btn-primary btn-sm" id="copySql">Copy SQL</button>'+
     '<button class="btn btn-ghost btn-sm" id="dlSql">Download creovanta-schema.sql</button></div>'+
     '<pre class="sql-box" id="sqlBox"></pre></div>' +
-    '<div class="app-card glass" style="margin-bottom:18px"><h3 style="margin-bottom:14px">Step 2 — Authentication settings</h3>'+
-    '<p style="color:var(--muted)">Supabase → <strong style="color:#fff">Authentication → Providers</strong>: keep Email enabled. For instant testing you may turn off “Confirm email”; for public launch keep it on.</p>'+
-    '<p style="color:var(--muted);margin-top:10px"><strong style="color:#fff">Confirmation link localhost par ja raha hai / “Email link is invalid or has expired” aa raha hai?</strong> Iska matlab Supabase ka Site URL abhi <strong style="color:#fff">http://localhost:3000</strong> hai. Supabase → <strong style="color:#fff">Authentication → URL Configuration</strong> me: 1) <strong style="color:#fff">Site URL</strong> ko is site ke public URL se badlo, 2) <strong style="color:#fff">Redirect URLs</strong> me ye exact URL add karo — signup aur resend code confirmation link ko yahi bhejte hain:</p>'+
-    '<pre class="sql-box" style="max-height:none;margin-top:12px">'+esc(authRedirectUrl())+'</pre>'+
-    '<p style="color:var(--muted);margin-top:10px">Agar ye URL Redirect URLs me nahi hoga, to Supabase use ignore karke link ko Site URL (localhost) par bhej dega. Jab bhi site ka public link ya domain badle, naya URL wahan bhi add karna. Expire hue link ke liye login page par “Resend confirmation email” option hai — naya link mangwa kar sirf usi par click karo.</p></div>' +
+    '<div class="app-card glass" style="margin-bottom:18px"><h3 style="margin-bottom:14px">Step 2 — Authentication settings (sirf OTP)</h3>'+
+    '<p style="color:var(--muted)">Login/signup <strong style="color:#fff">sirf email OTP</strong> se hai — koi password aur koi mail-confirmation link nahi. Supabase → <strong style="color:#fff">Authentication → Providers → Email</strong> enabled rakho aur “Confirm email” ON rakho, taaki OTP verify hote hi email confirm ho jaye.</p>'+
+    '<p style="color:var(--muted);margin-top:10px"><strong style="color:#fff">Sabse zaroori:</strong> Supabase → <strong style="color:#fff">Authentication → Email Templates</strong> me <strong style="color:#fff">Confirm signup</strong> aur <strong style="color:#fff">Magic Link</strong> — dono templates me confirmation link hata kar sirf OTP code rakho, warna email me code ki jagah link aayega aur user code daal hi nahi payega:</p>'+
+    '<pre class="sql-box" style="max-height:none;margin-top:12px">Tumhara CREOVANTA OTP code hai: {{ .Token }}\n\nYe code kuch minute me expire ho jayega. Agar tumne ye code nahi manga, to is email ko ignore karo.</pre>'+
+    '<p style="color:var(--muted);margin-top:10px">Template me <strong style="color:#fff">{{ .ConfirmationURL }}</strong> bilkul mat rakho. Dono templates save karne ke baad ek naye email se signup karke test karo — email me 6-digit code aana chahiye, link nahi.</p></div>' +
     '<div class="app-card glass" style="margin-bottom:18px"><h3 style="margin-bottom:14px">Step 3 — Where the keys live (already done)</h3>'+
     '<p style="color:var(--muted);margin-bottom:12px">This is a static page with no server/build step, so it cannot read real environment variables at runtime. The single config point is <strong style="color:#fff">window.CREOVANTA_CONFIG</strong> near the end of this page’s code — that is exactly where the values go, and it already contains your Mumbai project URL + publishable key. If CREOVANTA later moves to Vercel/Next.js, put the same two values in hosting env vars named <strong style="color:#fff">NEXT_PUBLIC_SUPABASE_URL</strong> and <strong style="color:#fff">NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY</strong> (Vite: VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY) and read them into this config at build time. Never paste the service_role / secret key into a website or any NEXT_PUBLIC_/VITE_ variable — it bypasses Row Level Security.</p>'+
     '<pre class="sql-box" style="max-height:none">window.CREOVANTA_CONFIG = {\n  SUPABASE_URL: "https://flkuwpcwtsurxyuuaobr.supabase.co",\n  SUPABASE_ANON_KEY: "sb_publishable_… (publishable key only)"\n};</pre></div>' +
@@ -5890,7 +5889,7 @@ function viewSetup(){
     '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px"><button class="btn btn-primary btn-sm" id="copyEdge">Copy live deploy checklist</button></div>'+
     '<pre class="sql-box" id="edgeBox"></pre></div>' +
     '<div class="app-card glass" style="margin-bottom:18px"><h3 style="margin-bottom:14px">Go live — deployment & custom domain</h3>'+
-    '<p style="color:var(--muted)">1) Is page ko Vercel par deploy karo (static site, HTTPS automatic). 2) Apna domain (jaise creovanta.in — pehle availability/trademark check karo, creovanta.com kisi aur ka hai) Vercel → Domains me add karke DNS records point karo. 3) Domain badalte hi Supabase → Authentication → URL Configuration me naya Site URL + Redirect URL add karo, warna confirmation email purane link par jayega. 4) Launch se pehle: Phase A SQL run, admin role set, ek test creator + product + coupon + bundle, bio link mobile par test, policies me apna legal naam/address update.</p></div>' +
+    '<p style="color:var(--muted)">1) Is page ko Vercel par deploy karo (static site, HTTPS automatic). 2) Apna domain (jaise creovanta.in — pehle availability/trademark check karo, creovanta.com kisi aur ka hai) Vercel → Domains me add karke DNS records point karo. 3) Login sirf email OTP se hai, koi confirmation link nahi — domain badalne par auth ke liye kuch change nahi karna, bas Supabase email templates me {{ .Token }} wala OTP code rakho (Step 2). 4) Launch se pehle: Phase A SQL run, admin role set, ek test creator + product + coupon + bundle, bio link mobile par test, policies me apna legal naam/address update.</p></div>' +
     '<div class="app-card glass"><h3 style="margin-bottom:14px">Test it on mobile (Phase B)</h3>'+
     '<p style="color:var(--muted)"><strong style="color:#fff">Pehle Phase B SQL chalao</strong> (upar wala card), warna naye tabs setup message dikhayenge. Phir phone par: 1. Dashboard → <strong style="color:#fff">Courses</strong> → course banao (₹1 test price) → module + 2 lessons (ek preview) add karo. 2. <strong style="color:#fff">Bookings</strong> → 1:1 service + availability; <strong style="color:#fff">Events</strong> → webinar + meeting link; <strong style="color:#fff">Community</strong> → Telegram community + locked post. 3. <strong style="color:#fff">Leads &amp; Email</strong> → lead form active karo; <strong style="color:#fff">Instagram Automation</strong> → keyword rule + FAQ banao (status honestly “not connected” rahega jab tak Meta setup na ho). 4. Private tab me <strong style="color:#fff">#/bio/yourhandle</strong> kholo — course, booking, event, community, locked post aur lead form dikhna chahiye; lead form submit karke CRM me check karo. 5. Dusre account se course/booking/event ₹1 me kharid kar dekho — payment verify hote hi library me course progress, booking aur event registration confirm dikhna chahiye. 6. Course ke saare lessons complete karke certificate check karo.</p>'+
     '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn btn-primary btn-sm" href="#/signup">Create account</a><a class="btn btn-ghost btn-sm" href="#/login">Log in</a><a class="btn btn-ghost btn-sm" href="#top">Back to home</a></div></div>';
@@ -5965,10 +5964,10 @@ initAuth().then(function(){
   if(authReturn.error){
     if(state.user){
       authReturn.error=""; authReturn.errorCode=""; authReturn.errorDescription="";
-      toast("Confirmation link expire ho gaya tha — aap pehle se logged in ho.");
+      toast("Purana link expire ho gaya tha — aap pehle se logged in ho.");
       if(location.hash.indexOf("#/dashboard")!==0) location.hash="#/dashboard"; else route();
     }else if(location.hash.indexOf("#/login")!==0 && location.hash.indexOf("#/signup")!==0){
-      location.hash="#/login"; /* viewAuth shows the expired message + resend box */
+      location.hash="#/login"; /* viewAuth shows the old-link notice + OTP login */
     }else route();
     return;
   }
@@ -5979,7 +5978,7 @@ initAuth().then(function(){
       var meta=state.user.user_metadata||{};
       var finish=function(){
         updateNav();
-        toast("Email confirm ho gaya — welcome to CREOVANTA!");
+        toast("Login ho gaya — welcome to CREOVANTA!");
         var dest=needsOnboarding()?"#/onboarding":"#/dashboard";
         if(location.hash!==dest) location.hash=dest; else route();
       };
@@ -5987,7 +5986,7 @@ initAuth().then(function(){
         ensureProfileAndStore(meta.display_name||"",meta.handle).then(finish).catch(finish);
       }else finish();
     }else{
-      /* Tokens arrived but no session could be restored — treat like an expired link. */
+      /* Tokens arrived but no session could be restored — send to OTP login. */
       authReturn.error="access_denied"; authReturn.errorCode="otp_expired";
       authReturn.errorDescription="Email link is invalid or has expired";
       location.hash="#/login";
